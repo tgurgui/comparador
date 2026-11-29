@@ -49,7 +49,7 @@ Quan canviï l'estat d'una cadena, actualitza alhora la taula de dalt i el seu f
 - **Navegador automatitzat:** `Playwright`, només quan la pàgina necessita JavaScript i no hi ha endpoint JSON
 - **Base de dades:** SQLite (fitxer local), amb el mòdul `sqlite3`
 - **Anàlisi:** `pandas`
-- **Visualització:** `Streamlit` (més endavant)
+- **Interfície web:** `Flask` + plantilles Jinja (`web/`), servida amb `waitress`. Servei `web` a `docker-compose.yml`.
 - **Execució diària:** `cron` (Linux/macOS) o Programador de tasques (Windows)
 - **Desplegament:** Docker (`Dockerfile` + `docker-compose.yml`) en un servidor Linux, demanat per l'usuari. Les dades (`db/`, `captures/`, `logs/`) es munten des de l'amfitrió a `/data`; rutes configurables amb `COMPARADOR_DB`, `COMPARADOR_CAPTURES` i `COMPARADOR_LOGS`.
 - **Gestió de dependències:** `pyproject.toml` i entorn virtual `.venv`
@@ -79,6 +79,10 @@ comparador/
 │   ├── store.py         # desament, EAN, anomalies
 │   └── preus.db         # SQLite, no es versiona
 ├── analysis/compare.py  # comparativa, històric, canvis
+├── web/                 # servidor web: cercador, llindar de coincidència, revisió (python -m web)
+│   ├── catalog.py       # instantània en memòria de productes, preus i candidats
+│   ├── app.py           # rutes Flask
+│   └── templates/
 ├── tests/fixtures/      # captures reals retallades
 ├── run_daily.py         # orquestrador
 ├── run_daily.sh         # embolcall per a cron (màquina de desenvolupament)
@@ -140,6 +144,7 @@ python -m analysis.compare                # productes a 2+ supermercats, el més
 python -m analysis.compare --cerca leche  # filtra per nom (--tots inclou productes d'una sola cadena)
 python -m analysis.compare --historic 123 # evolució d'un producte
 python -m analysis.compare --canvis 7     # canvis de preu dels últims 7 dies
+python -m web                             # interfície web a http://127.0.0.1:8000
 pytest                                    # tests (sense connexió)
 ```
 
@@ -156,7 +161,8 @@ pytest                                    # tests (sense connexió)
 - [x] Orquestrador `run_daily.py` amb registre d'estat per cadena
 - [x] Imatge Docker per al servidor Linux, amb les dades en un volum de l'amfitrió
 - [ ] Programar l'execució diària al crontab (servidor: `run_docker.sh`)
-- [ ] Visualització amb Streamlit
+- [x] Interfície web (Flask): cercador, supermercats per producte, llindar de coincidència configurable, revisió
+- [ ] Gràfics d'evolució de preus a la web
 
 ## Preguntes obertes
 
@@ -173,6 +179,8 @@ pytest                                    # tests (sense connexió)
 - Ametller s'activa per a ús personal tot i l'avís legal (decisió de l'usuari).
 - Ametller es descarrega en castellà perquè els noms es puguin comparar amb les altres cadenes.
 - Les captures es desen comprimides amb gzip (≈ 5–10 vegades menys espai); continuen sent crues.
+
+- El llindar de coincidència de la web només canvia què es mostra com a *probable*; les fusions continuen sent sempre manuals.
 
 ## Execució programada
 

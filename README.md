@@ -85,6 +85,20 @@ python -m analysis.compare --canvis 7       # canvis de preu dels últims 7 dies
 
 La comparativa fa servir el preu que pot pagar tothom (habitual o oferta). Els preus de targeta de fidelització (per exemple, "PRECIO CLUB" d'Ametller) es guarden a part i no hi entren. Els preus marcats com a sospitosos (canvi de més del 50 % en un dia) tampoc no hi entren.
 
+## Interfície web
+
+```bash
+python -m web                 # http://127.0.0.1:8000
+python -m web --debug         # servidor de desenvolupament (recarrega el codi)
+```
+
+- **Cercador:** cerca per nom, marca o EAN (sense distingir accents ni majúscules). Filtra per supermercat (productes presents a tots els marcats) i per productes a 2+ supermercats; ordena per nom, diferència de preu o preu. Cada fila mostra a quins supermercats es ven, el preu, el preu per kg/l i la promoció, i marca el més barat (per preu unitari quan tots el tenen).
+- **Llindar de coincidència** (a la capçalera, de 0,40 a 1,00; per defecte 0,60): puntuació mínima de similitud del nom perquè un producte d'una altra cadena sense EAN comú es mostri com a *probable* (insígnia discontínua amb la puntuació). Es recorda en una galeta. Només canvia què es mostra: **no fusiona res**.
+- **Fitxa de producte:** on es ven, nom i format a cada web, preus actuals (habitual, oferta, Club), possibles equivalents per sobre del llindar i històric de preus.
+- **Revisió d'emparellaments:** les parelles per sobre del llindar, amb els botons *Mateix producte* (fusiona, com `matching.review`) i *Són diferents* (no es torna a suggerir).
+
+Sense contrasenya el servidor no demana autenticació: per defecte només escolta a `127.0.0.1`. Si l'obres a la xarxa, defineix `COMPARADOR_WEB_PASSWORD` (i opcionalment `COMPARADOR_WEB_USER`, per defecte `comparador`) per activar l'autenticació HTTP bàsica. Com que no és HTTPS, no l'exposis a Internet.
+
 ## Execució amb Docker (servidor Linux)
 
 Per executar el comparador en una altra màquina. El codi va dins la imatge; les dades queden **fora del contenidor**, en una carpeta del servidor (per defecte `./data`):
@@ -124,7 +138,15 @@ docker compose run --rm comparador python -m matching.review      # interactiu
 docker compose run --rm comparador python run_daily.py --reparse 2026-11-29
 ```
 
-Actualitzar el codi: `git pull && docker compose build`.
+Servidor web (servei `web`, sempre engegat i reiniciat amb el servidor):
+
+```bash
+docker compose up -d web      # http://127.0.0.1:8000 al servidor
+```
+
+Per defecte només és accessible des del mateix servidor (túnel: `ssh -L 8000:localhost:8000 servidor`). Per obrir-lo a la xarxa local, posa `COMPARADOR_WEB_ADDR=0.0.0.0` i una `COMPARADOR_WEB_PASSWORD` a `.env`. El port es canvia amb `COMPARADOR_WEB_PORT`.
+
+Actualitzar el codi: `git pull && docker compose build && docker compose up -d web`.
 
 **Còpies de seguretat:** n'hi ha prou de copiar la carpeta de dades. Per copiar la base de dades sense risc mentre una execució escriu, fes servir `sqlite3 data/db/preus.db ".backup preus-$(date +%F).db"`. Les captures només creixen (un directori per dia), així que `rsync` és suficient.
 
