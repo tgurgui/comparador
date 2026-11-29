@@ -3,6 +3,9 @@
     python run_daily.py                       # full run (all enabled chains)
     python run_daily.py --only aldi           # a single chain
     python run_daily.py --reparse 2026-11-29  # re-parse saved captures, no network
+
+Manual importers (importers/) run like the scrapers but read the files the user
+saved in entrades/<code>/ instead of the web.
 """
 
 from __future__ import annotations
@@ -20,14 +23,15 @@ from db.store import (
     connect,
     ensure_supermarket,
     finish_run,
-    now_iso,
     record_capture,
     start_run,
     store_products,
 )
+from importers import IMPORTERS
+from importers.base import DEFAULT_INBOX, ManualImporter
 from matching.similarity import queue_candidates
 from scrapers import SCRAPERS
-from scrapers.base import BlockedError, Fetcher, RobotsDisallowedError, Scraper, read_capture
+from scrapers.base import BlockedError, Fetcher, NoInputError, RobotsDisallowedError, Scraper, read_capture
 
 ROOT = Path(__file__).resolve().parent
 # Overridable so Docker can keep captures and logs on a host volume.
@@ -35,6 +39,21 @@ DEFAULT_CAPTURES = Path(os.environ.get("COMPARADOR_CAPTURES") or ROOT / "capture
 LOG_DIR = Path(os.environ.get("COMPARADOR_LOGS") or ROOT / "logs")
 
 log = logging.getLogger("run_daily")
+
+# Every source of prices, by chain code. An importer replaces a scraper of the same chain.
+SOURCES: dict[str, type[Scraper]] = {**SCRAPERS, **IMPORTERS}
+
+
+def capture_day(path: Path, default: date) -> date:
+    """Prices are dated by the capture folder (captures/<code>/<YYYY-MM-DD>/)."""
+    try:
+        return date.fromisoformat(path.parent.name)
+    except ValueError:
+        return default
+
+
+def capture_time(path: Path) -> str:
+    return datetime.fromtimestamp(path.stat().st_mtime).astimezone().isoformat(timespec="seconds")
 
 
 def process_capture(
@@ -55,7 +74,7 @@ def process_capture(
     capture_id = record_capture(
         conn, supermarket_id, path, taken_at, "ok" if products else "buit", n_products=len(products)
     )
-    n = store_products(conn, supermarket_id, scraper.run_date, products, capture_id)
+    n = store_products(conn, supermarket_id, capture_day(path, scraper.run_date), products, capture_id)
     conn.commit()
     return n, True
 
@@ -67,6 +86,7 @@ def run_one(
     capture_root: Path,
     day: date,
     reparse: bool = False,
+    inbox_root: Path | None = None,
 ) -> str:
     supermarket_id = ensure_supermarket(conn, cls)
     run_id = start_run(conn, supermarket_id)
@@ -75,7 +95,10 @@ def run_one(
         finish_run(conn, run_id, "desactivat", 0, 0, cls.disabled_reason)
         return "desactivat"
 
-    scraper = cls(fetcher, capture_root, day)
+    if issubclass(cls, ManualImporter):
+        scraper = cls(fetcher, capture_root, day, inbox_root=inbox_root)
+    else:
+        scraper = cls(fetcher, capture_root, day)
     n_captures = n_prices = parse_errors = 0
     status, error = "ok", None
     try:
@@ -87,15 +110,14 @@ def run_one(
             paths = scraper.collect()
         for path in paths:
             n_captures += 1
-            taken_at = (
-                datetime.fromtimestamp(path.stat().st_mtime).astimezone().isoformat(timespec="seconds")
-                if reparse
-                else now_iso()
-            )
-            written, ok = process_capture(conn, scraper, supermarket_id, path, taken_at)
+            # The file's mtime: download time, or when the user loaded the page (imports).
+            written, ok = process_capture(conn, scraper, supermarket_id, path, capture_time(path))
             n_prices += written
             if not ok:
                 parse_errors += 1
+    except NoInputError as exc:
+        status, error = "sense_entrades", str(exc)
+        log.info("%s: %s", cls.code, exc)
     except BlockedError as exc:
         status, error = "bloquejat", str(exc)
         log.error("%s: accés bloquejat, s'atura sense reintentar: %s", cls.code, exc)
@@ -132,22 +154,25 @@ def setup_logging(verbose: bool) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Execució diària del comparador de preus")
-    parser.add_argument("--only", action="append", choices=sorted(SCRAPERS), help="només aquest supermercat")
+    parser.add_argument("--only", action="append", choices=sorted(SOURCES), help="només aquest supermercat")
     parser.add_argument("--reparse", metavar="AAAA-MM-DD", help="re-parseja les captures d'aquesta data sense connexió")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH)
     parser.add_argument("--captures", type=Path, default=DEFAULT_CAPTURES)
+    parser.add_argument("--entrades", type=Path, default=DEFAULT_INBOX, help="bústia de les importacions manuals")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
 
     setup_logging(args.verbose)
     day = date.fromisoformat(args.reparse) if args.reparse else date.today()
-    codes = args.only or list(SCRAPERS)
+    codes = args.only or list(SOURCES)
     conn = connect(args.db)
     results: dict[str, str] = {}
     fetcher = None if args.reparse else Fetcher()
     try:
         for code in codes:
-            results[code] = run_one(conn, SCRAPERS[code], fetcher, args.captures, day, bool(args.reparse))
+            results[code] = run_one(
+                conn, SOURCES[code], fetcher, args.captures, day, bool(args.reparse), args.entrades
+            )
         n = queue_candidates(conn)
         if n:
             log.info("%d possibles coincidències noves a la cua de revisió", n)
