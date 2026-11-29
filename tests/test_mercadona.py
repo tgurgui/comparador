@@ -13,6 +13,7 @@ WATER = fixture_text("mercadona", "category_156_agua.json")
 LAMB = fixture_text("mercadona", "category_42_conejo_cordero.json")
 GUM = fixture_text("mercadona", "category_95_chicles.json")
 PRODUCT = fixture_text("mercadona", "product_28039.json")
+FISH = fixture_text("mercadona", "category_31_pescado.json")
 API = "https://tienda.mercadona.es/api"
 
 
@@ -55,7 +56,17 @@ def test_approximate_weight_is_marked():
     assert lamb.quantity == Quantity("kg", 0.29)
 
 
-@pytest.mark.parametrize("text", [WATER, LAMB, GUM, PRODUCT])
+def test_bulk_items_use_price_per_kg():
+    fish = parse(FISH)
+    # unit_price is the 0.2 kg portion (1.79 €); the comparable price is per kg.
+    anchovy = fish["81661.1"]
+    assert (anchovy.price_cents, anchovy.quantity) == (895, Quantity("kg", 1.0))
+    assert anchovy.pack_size == "Granel per kg"
+    # Without unit_size, unit_price is meaningless (787.05 €): it must not be used.
+    assert fish["81745"].price_cents == 795
+
+
+@pytest.mark.parametrize("text", [WATER, LAMB, GUM, PRODUCT, FISH])
 def test_unit_price_matches_mercadona_reference(text):
     """Our own unit price agrees with Mercadona's reference price (per kg/L or per 100 g)."""
     data = json.loads(text)

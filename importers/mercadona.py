@@ -84,22 +84,44 @@ def _pack_size(item: dict, pi: dict) -> str | None:
     return text or None
 
 
+def _bulk_product(item: dict, pi: dict, name: str) -> tuple[float, Quantity, str] | None:
+    """Sold by weight (selling_method 1): the price is ``bulk_price`` per kg (or l).
+
+    ``unit_price`` is then the price of the minimum portion (0.2 kg) or, without
+    ``unit_size``, a meaningless figure (787.05 € for 7.95 €/kg), so it is not used.
+    """
+    price, unit = _num(pi.get("bulk_price")), pi.get("size_format")
+    quantity = convert(1.0, unit) if unit else None
+    if price is None or quantity is None:
+        return None
+    pack = " ".join(t for t in (item.get("packaging"), f"per {unit}") if t)
+    return price, quantity, pack
+
+
 def parse_product(item: dict, category: str | None = None) -> ScrapedProduct | None:
     pi = item.get("price_instructions") or {}
-    sku, price = item.get("id"), _num(pi.get("unit_price"))
-    if not sku or price is None:
-        return None
+    sku = item.get("id")
     name = (item.get("display_name") or "").strip()
     promotion = None
-    previous = _num(pi.get("previous_unit_price"))
-    if previous and previous > price:
-        promotion = f"abans {previous:.2f} €"
+    if pi.get("selling_method") == 1:
+        bulk = _bulk_product(item, pi, name)
+        if not sku or bulk is None:
+            return None
+        price, quantity, pack = bulk
+    else:
+        price = _num(pi.get("unit_price"))
+        if not sku or price is None:
+            return None
+        quantity, pack = _quantity(pi, name), _pack_size(item, pi)
+        previous = _num(pi.get("previous_unit_price"))
+        if previous and previous > price:
+            promotion = f"abans {previous:.2f} €"
     return ScrapedProduct(
         sku=str(sku),
         name=name,
-        price_cents=to_cents(str(pi["unit_price"]).strip()),
-        quantity=_quantity(pi, name),
-        pack_size=_pack_size(item, pi),
+        price_cents=to_cents(f"{price:.2f}"),
+        quantity=quantity,
+        pack_size=pack,
         ean=_clean_ean(item.get("ean")),
         brand=item.get("brand") or (item.get("details") or {}).get("brand"),
         category=category,

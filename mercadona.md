@@ -39,6 +39,7 @@ L'usuari navega per la botiga amb el seu navegador i exporta un HAR a `entrades/
 | `price_instructions.unit_size` + `size_format` | quantitat i unitat → preu unitari propi |
 | `is_pack`, `pack_size`, `total_units`, `packaging` | text del format (`6 x 1.5 l`) |
 | `approx_size` | pes aproximat (safates de carn): el format es marca amb `~` |
+| `selling_method` = 1 + `bulk_price` | venda a granel (peix, marisc): el preu és `bulk_price` per 1 kg. `unit_price` no es fa servir: és el preu de la ració mínima (0,2 kg) o, sense `unit_size`, un valor sense sentit (Morralla: 787,05 € per 7,95 €/kg). |
 | `previous_unit_price` | si és més alt que l'actual, text `abans X €` a `oferta` (el preu continua sent `habitual`). `price_decreased` no es fa servir: al HAR real sempre és `false`. |
 | `ean` (només a la fitxa) | EAN; s'ignoren els codis interns que comencen per 2 |
 | `brand` (només a la fitxa) | marca |
@@ -62,5 +63,6 @@ L'usuari navega per la botiga amb el seu navegador i exporta un HAR a `entrades/
 ## Proves pendents
 
 - [x] Validar el parser amb un HAR real (2026-11-29, `wh=4030` per al 08800, 15 categories, 457 productes). El preu unitari propi coincideix amb el `reference_price` de Mercadona tret d'arrodoniments i d'una dada incoherent seva (Aliño Knorr, `unit_size` 0,16 l). Les fixtures són respostes reals retallades.
-- [ ] Comprovar els productes a granel de fruita i verdura (`selling_method` ≠ 0): al primer HAR tots eren `0`.
+- [x] Productes a granel (`selling_method` = 1): segon HAR (73 categories, 2.355 productes), 9 de peix i marisc. Corregit: preu per kg.
+- [ ] 32 productes amb `selling_method` 0 no porten `unit_size` (marisc congelat en paquet, peces): queden sense preu unitari. Es podria llegir el pes de la fitxa del producte.
 - [ ] Tornar a revisar el robots.txt periòdicament (per exemple, cada trimestre).
