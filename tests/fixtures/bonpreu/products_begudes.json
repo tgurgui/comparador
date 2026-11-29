@@ -1,0 +1,241 @@
+{
+ "products": [
+  {
+   "productId": "f3d96841-a221-4366-bc37-9fc59fdfe90b",
+   "retailerProductId": "58783",
+   "type": "REGULAR",
+   "name": "COCA-COLA Refresc de cola sabor original en ampolla",
+   "brand": "COCA-COLA",
+   "packSizeDescription": "2 x 1.25L",
+   "price": {
+    "amount": "3.16",
+    "currency": "EUR"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "1.26",
+     "currency": "EUR"
+    },
+    "unit": "fop.price.per.litre",
+    "unitName": "PER_LITRE"
+   },
+   "available": true,
+   "quantityRestrictionGroup": {
+    "quantityRestrictionGroupId": "edb17b4d-e095-4ba9-8a52-1cb294c7f2b2",
+    "contribution": 10.0
+   },
+   "promotions": [
+    {
+     "promoId": "5bb0bf33-0db4-418d-8eae-1bd4e471f09e",
+     "retailerPromotionId": "OF58783_2611170001",
+     "description": "Abans 3,76€",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "6dfa2619-ab97-48e4-bb0f-711c633b26d8"
+   ],
+   "imagePaths": [
+    "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/6dfa2619-ab97-48e4-bb0f-711c633b26d8"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Begudes",
+    "Refrescos",
+    "Packs de refrescos"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "c13238c3-55f5-49eb-881f-848dd92c3ff5",
+   "retailerProductId": "00374",
+   "type": "REGULAR",
+   "name": "HEINEKEN Cervesa holandesa suau en llauna",
+   "brand": "HEINEKEN",
+   "packSizeDescription": "0.33L",
+   "price": {
+    "amount": "0.68",
+    "currency": "EUR"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "2.06",
+     "currency": "EUR"
+    },
+    "unit": "fop.price.per.litre",
+    "unitName": "PER_LITRE"
+   },
+   "available": true,
+   "quantityRestrictionGroup": {
+    "quantityRestrictionGroupId": "397c44de-6154-419a-b8cf-873500c24116",
+    "contribution": 1.03125
+   },
+   "promotions": [
+    {
+     "promoId": "8baf5e24-0fa3-4cd9-af36-97f63a5f37b4",
+     "retailerPromotionId": "OF00374_2611170001",
+     "description": "Abans 0,79€",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "90b1976a-c618-4c77-b18a-fc4c548b0e9c"
+   ],
+   "imagePaths": [
+    "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/90b1976a-c618-4c77-b18a-fc4c548b0e9c"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "ageRestriction": 18,
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": true,
+   "categoryPath": [
+    "Begudes",
+    "Cerveses",
+    "Cervesa en llauna",
+    "Cervesa rossa"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "c8857e4e-7ea2-406a-91d5-b00a7ddea0b0",
+   "retailerProductId": "39277",
+   "type": "REGULAR",
+   "name": "ALMENDROLA Beguda d'ametlles sense sucres 6x1L en cartró",
+   "brand": "ALMENDROLA",
+   "packSizeDescription": "6 x 1L",
+   "price": {
+    "amount": "9.54",
+    "currency": "EUR"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "1.59",
+     "currency": "EUR"
+    },
+    "unit": "fop.price.per.litre",
+    "unitName": "PER_LITRE"
+   },
+   "available": true,
+   "quantityRestrictionGroup": {
+    "quantityRestrictionGroupId": "38fce73d-92ac-4109-84b5-7619ec947c14",
+    "contribution": 30.0
+   },
+   "promotions": [
+    {
+     "promoId": "2907def2-a1b7-40b2-b2f2-1eec988e3077",
+     "retailerPromotionId": "OF39277_2611170001",
+     "description": "Abans 12,54€",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "90aa8fa6-da1b-4db3-be2d-5371ade178f1",
+    "54032ef4-5e40-42e7-aa7a-87ff626602e1"
+   ],
+   "imagePaths": [
+    "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/90aa8fa6-da1b-4db3-be2d-5371ade178f1",
+    "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/54032ef4-5e40-42e7-aa7a-87ff626602e1"
+   ],
+   "iconAttributes": [
+    {
+     "label": "Sense gluten",
+     "file": "glutenFree"
+    }
+   ],
+   "icons": [],
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Làctics i ous",
+    "Llets i begudes vegetals",
+    "Begudes vegetals",
+    "Ametlles"
+   ],
+   "isNew": false
+  }
+ ],
+ "missedPromotions": [],
+ "restrictedGroups": []
+}

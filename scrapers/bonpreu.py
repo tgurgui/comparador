@@ -1,16 +1,9 @@
-"""Bon Preu — desactivat.
+"""Bon Preu (Bonpreu i Esclat) — no automated scraper.
 
-Inspecció 2026-11-29: robots.txt prohibeix /api/ (les APIs de bonpreu.md queden fora)
-i les pàgines de producte retornen 403 de CloudFront al nostre User-Agent honest.
-No es falsifica el navegador. Vegeu bonpreu.md.
+Inspecció 2026-11-29: el robots.txt de compraonline.bonpreuesclat.cat prohibeix
+/api/, on hi ha tot el catàleg, i les pàgines de producte retornen 403 (CloudFront)
+al User-Agent honest del projecte.
+
+Els preus de Bon Preu arriben per importació manual (fitxers HAR que desa l'usuari):
+vegeu importers/bonpreu.py.
 """
-
-from scrapers.base import DisabledScraper
-
-
-class BonpreuScraper(DisabledScraper):
-    code = "bonpreu"
-    name = "Bon Preu"
-    disabled_reason = (
-        "robots.txt prohibeix /api/ i CloudFront retorna 403 a les pàgines de producte"
-    )

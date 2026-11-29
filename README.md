@@ -12,7 +12,7 @@ Les regles del projecte (robots.txt, pauses, User-Agent honest, cap evasió de p
 | Ametller Origen | ✅ Actiu | [ametller.md](ametller.md) |
 | Mercadona | ✋ Importació manual (HAR desat per l'usuari); scraper no implementable | [mercadona.md](mercadona.md) |
 | Consum | ⛔ No implementable: antibot Incapsula i `/api/` prohibit | [consum.md](consum.md) |
-| Bon Preu | ⛔ No implementable: `/api/` prohibit i error 403 | [bonpreu.md](bonpreu.md) |
+| Bon Preu | ✋ Importació manual (HAR desat per l'usuari, sense sessió); scraper no implementable | [bonpreu.md](bonpreu.md) |
 | Lidl | ⏸️ Pendent: la botiga online és gairebé tota no-alimentació | [lidl.md](lidl.md) |
 | BonÀrea | ⏸️ Pendent d'inspecció | [bonarea.md](bonarea.md) |
 
@@ -49,18 +49,18 @@ Cada execució:
 
 Si una web bloqueja l'accés (403, 429 o pàgina antibot), el scraper d'aquella cadena s'atura sense reintentar i les altres continuen.
 
-### Importació manual (Mercadona)
+### Importació manual (Mercadona i Bon Preu)
 
-Mercadona no es pot descarregar automàticament (vegeu [mercadona.md](mercadona.md)). En lloc d'això, navegues tu per la botiga amb el teu navegador i el programa llegeix el que has desat. No fa cap petició a la web.
+Mercadona i Bon Preu no es poden descarregar automàticament (vegeu [mercadona.md](mercadona.md) i [bonpreu.md](bonpreu.md)). En lloc d'això, navegues tu per la botiga amb el teu navegador i el programa llegeix el que has desat. No fa cap petició a la web.
 
-1. Obre `https://tienda.mercadona.es` i, si te'l demana, entra el codi postal **08800**.
+1. Obre `https://tienda.mercadona.es` o `https://www.compraonline.bonpreuesclat.cat` **sense iniciar sessió** i, si te'l demana, entra el codi postal **08800**.
 2. Obre les eines de desenvolupador (F12 o ⌥⌘I) → pestanya **Network** (Xarxa). Escriu `api` al filtre.
-3. Navega per les categories que vulguis. Cada categoria carrega els preus de totes les seves subcategories. Si obres la fitxa d'un producte, se n'obté també l'EAN.
+3. Navega per les categories que vulguis. A Mercadona, cada categoria carrega els preus de totes les seves subcategories, i la fitxa d'un producte n'aporta l'EAN. A Bon Preu cal fer scroll fins al final de la categoria: els productes es carreguen a mesura que baixes.
 4. Desa el HAR: a Chrome, botó de fletxa avall ("Export HAR"); a Firefox, clic dret → "Desa-ho tot com a HAR".
-5. Deixa el fitxer `.har` a `entrades/mercadona/` (al servidor, `data/entrades/mercadona/`).
-6. `python run_daily.py --only mercadona`, o espera l'execució diària.
+5. Deixa el fitxer `.har` a `entrades/mercadona/` o `entrades/bonpreu/` (al servidor, `data/entrades/...`).
+6. `python run_daily.py --only mercadona` (o `--only bonpreu`), o espera l'execució diària.
 
-Del HAR només es guarden les respostes de `/api/categories/<id>/` i `/api/products/<id>/`, sense capçaleres ni cookies, com a captures normals. Després **el fitxer HAR s'esborra**, perquè conté dades de sessió. Els preus queden datats el dia en què vas obrir les pàgines. Si la bústia és buida, l'execució es registra com a `sense_entrades`, que no és cap error.
+Del HAR només es guarden les respostes de producte, sense capçaleres ni cookies, com a captures normals. A Bon Preu, a més, s'eliminen els camps que depenen de l'usuari (cistella, llistes, compres). Després **el fitxer HAR s'esborra**, perquè conté dades de sessió. Els preus queden datats el dia en què vas obrir les pàgines. Si la bústia és buida, l'execució es registra com a `sense_entrades`, que no és cap error.
 
 ### Programar-la cada dia a les 06:00
 

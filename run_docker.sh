@@ -9,5 +9,5 @@ set -a
 set +a
 DATA="${COMPARADOR_DATA:-./data}"
 # Create the folders as the host user; otherwise Docker would create them as root.
-mkdir -p "$DATA/db" "$DATA/captures" "$DATA/logs" "$DATA/entrades/mercadona"
+mkdir -p "$DATA/db" "$DATA/captures" "$DATA/logs" "$DATA/entrades/mercadona" "$DATA/entrades/bonpreu"
 exec docker compose run --rm -T comparador python run_daily.py "$@" >> "$DATA/logs/cron.log" 2>&1

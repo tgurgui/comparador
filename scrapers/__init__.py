@@ -1,12 +1,11 @@
 """Scraper registry. One module per supermarket.
 
-Mercadona is not here: it is a manual import (importers/mercadona.py)."""
+Mercadona and Bon Preu are not here: they are manual imports (importers/)."""
 
 from scrapers.aldi import AldiScraper
 from scrapers.ametller import AmetllerScraper
 from scrapers.base import Scraper
 from scrapers.bonarea import BonareaScraper
-from scrapers.bonpreu import BonpreuScraper
 from scrapers.consum import ConsumScraper
 from scrapers.lidl import LidlScraper
 
@@ -17,7 +16,6 @@ SCRAPERS: dict[str, type[Scraper]] = {
         AmetllerScraper,
         LidlScraper,
         AldiScraper,
-        BonpreuScraper,
         BonareaScraper,
     )
 }
