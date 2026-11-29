@@ -2,6 +2,7 @@
 #   docker compose build
 #   ./run_docker.sh                                          # daily run (cron)
 #   docker compose run --rm comparador python -m analysis.compare
+#   docker compose up -d web                                 # web server, always on
 services:
   comparador:
     build: .
@@ -12,3 +13,18 @@ services:
       - "${COMPARADOR_DATA:-./data}:/data"
     environment:
       TZ: Europe/Madrid
+
+  web:
+    image: comparador:latest
+    command: ["python", "-m", "web", "--host", "0.0.0.0", "--port", "8000"]
+    user: "${COMPARADOR_UID:-1000}:${COMPARADOR_GID:-1000}"
+    volumes:
+      - "${COMPARADOR_DATA:-./data}:/data"
+    environment:
+      TZ: Europe/Madrid
+      COMPARADOR_WEB_USER: "${COMPARADOR_WEB_USER:-comparador}"
+      COMPARADOR_WEB_PASSWORD: "${COMPARADOR_WEB_PASSWORD:-}"
+    # Only reachable from the server itself unless COMPARADOR_WEB_ADDR says otherwise.
+    ports:
+      - "${COMPARADOR_WEB_ADDR:-127.0.0.1}:${COMPARADOR_WEB_PORT:-8000}:8000"
+    restart: unless-stopped

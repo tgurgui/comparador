@@ -25,9 +25,11 @@ COPY scrapers ./scrapers
 COPY matching ./matching
 COPY db/__init__.py db/store.py db/schema.sql ./db/
 COPY analysis ./analysis
+COPY web ./web
 COPY run_daily.py ./
 
 VOLUME ["/data"]
 
 # Default: the daily run. Other commands: docker compose run --rm comparador python -m analysis.compare
+# The web server is the "web" service in docker-compose.yml (python -m web).
 CMD ["python", "run_daily.py"]
