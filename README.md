@@ -1,0 +1,130 @@
+# Comparador de preus de supermercats
+
+Eina d'ús personal i no comercial que cada dia descarrega els preus del catàleg públic d'alguns supermercats, els guarda en una base de dades SQLite i permet comparar-los i seguir-ne l'evolució. No es publica ni es redistribueix cap dada.
+
+Les regles del projecte (robots.txt, pauses, User-Agent honest, cap evasió de proteccions) són a [CLAUDE.md](CLAUDE.md).
+
+## Supermercats
+
+| Supermercat | Estat | Notes |
+|---|---|---|
+| Aldi | ✅ Actiu | [aldi.md](aldi.md) |
+| Ametller Origen | ✅ Actiu | [ametller.md](ametller.md) |
+| Mercadona | ⛔ No implementable: robots.txt prohibeix `/api` | [mercadona.md](mercadona.md) |
+| Consum | ⛔ No implementable: antibot Incapsula i `/api/` prohibit | [consum.md](consum.md) |
+| Bon Preu | ⛔ No implementable: `/api/` prohibit i error 403 | [bonpreu.md](bonpreu.md) |
+| Lidl | ⏸️ Pendent: la botiga online és gairebé tota no-alimentació | [lidl.md](lidl.md) |
+| BonÀrea | ⏸️ Pendent d'inspecció | [bonarea.md](bonarea.md) |
+
+Codi postal de referència: **08800**.
+
+## Instal·lació
+
+Cal Python 3.11 o posterior.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+## Ús
+
+### Execució diària
+
+```bash
+python run_daily.py                       # tots els supermercats actius
+python run_daily.py --only aldi           # només un
+python run_daily.py --reparse 2026-11-29  # torna a llegir les captures d'un dia, sense connexió
+```
+
+Cada execució:
+
+1. Comprova el `robots.txt` de cada web.
+2. Descarrega les pàgines de categoria, amb un mínim de 2 segons entre peticions.
+3. Desa cada resposta crua i comprimida a `captures/<supermercat>/<AAAA-MM-DD>/`.
+4. Extreu els productes i guarda els preus a `db/preus.db`.
+5. Afegeix possibles coincidències entre supermercats a la cua de revisió.
+6. Registra l'estat de cada supermercat a la taula `execucions` i a `logs/run_daily.log`.
+
+Si una web bloqueja l'accés (403, 429 o pàgina antibot), el scraper d'aquella cadena s'atura sense reintentar i les altres continuen.
+
+### Programar-la cada dia a les 06:00
+
+```bash
+crontab -e
+```
+
+Afegeix:
+
+```
+CRON_TZ=Europe/Madrid
+0 6 * * * /Users/tonigurgui/Documents/DevLibs/comparador/run_daily.sh
+```
+
+La sortida s'escriu a `logs/cron.log`. A macOS, potser cal donar a `cron` accés complet al disc (Configuració del sistema → Privadesa i seguretat).
+
+### Revisar coincidències
+
+Els productes amb el mateix EAN s'emparellen sols. Els altres (per exemple, Aldi no publica EAN) es proposen per similitud de nom i format, i **mai no es confirmen automàticament**:
+
+```bash
+python -m matching.review           # interactiu: [s]í / [n]o / [o]mitir / [q] sortir
+python -m matching.review --llista  # només llistar
+```
+
+### Consultar preus
+
+```bash
+python -m analysis.compare                  # productes presents a 2+ supermercats i el més barat
+python -m analysis.compare --cerca leche    # filtrar per nom
+python -m analysis.compare --tots --cerca leche   # incloure productes d'un sol supermercat
+python -m analysis.compare --historic 123   # evolució del preu d'un producte
+python -m analysis.compare --canvis 7       # canvis de preu dels últims 7 dies
+```
+
+La comparativa fa servir el preu que pot pagar tothom (habitual o oferta). Els preus de targeta de fidelització (per exemple, "PRECIO CLUB" d'Ametller) es guarden a part i no hi entren. Els preus marcats com a sospitosos (canvi de més del 50 % en un dia) tampoc no hi entren.
+
+## Dades
+
+Base de dades SQLite a `db/preus.db` (esquema a [db/schema.sql](db/schema.sql)):
+
+| Taula | Contingut |
+|---|---|
+| `supermercats` | Cadenes, codi postal i botiga de referència |
+| `productes` | Producte canònic: nom, marca, EAN, unitat i quantitat normalitzades |
+| `mapping` | SKU, nom i format originals de cada producte a cada cadena |
+| `preus` | Un preu per producte, cadena, dia i tipus (`habitual`, `oferta`, `fidelitzacio`), en cèntims, amb preu per kg/l |
+| `captures` | Cada fitxer descarregat i el resultat del parseig |
+| `cua_revisio` | Coincidències pendents de revisió manual |
+| `execucions` | Estat de cada cadena a cada execució |
+
+Els imports es guarden en cèntims (enters). El preu unitari el calculem sempre nosaltres, després de normalitzar les unitats (g → kg, ml → l).
+
+## Estructura
+
+```
+scrapers/      un mòdul per supermercat + base.py (descàrrega) i units.py (unitats)
+matching/      emparellament per similitud i revisió manual
+db/            esquema i desament
+analysis/      consultes amb pandas
+tests/         tests sense connexió, amb fixtures de captures reals retallades
+captures/      captures crues (no es versionen)
+logs/          registres (no es versionen)
+```
+
+## Tests
+
+```bash
+pytest
+```
+
+No fan cap petició a Internet: les descàrregues se simulen amb `httpx.MockTransport` i fixtures reals retallades a `tests/fixtures/`.
+
+## Afegir un supermercat
+
+1. Inspecciona `robots.txt`, les condicions d'ús i una pàgina de prova. Documenta-ho a `<codi>.md` amb la mateixa estructura que els altres fitxers de notes.
+2. Si no es pot fer sense saltar-se cap regla, deixa'l com a `DisabledScraper` amb el motiu.
+3. Si es pot, crea `scrapers/<codi>.py` amb una subclasse de `Scraper` (`collect()` descarrega i desa; `parse()` extreu, sense xarxa) i registra-la a `scrapers/__init__.py`.
+4. Afegeix una fixture retallada a `tests/fixtures/<codi>/` i els tests corresponents.
+5. Actualitza la taula de [CLAUDE.md](CLAUDE.md) i la d'aquest README.
