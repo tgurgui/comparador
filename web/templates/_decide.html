@@ -1,0 +1,9 @@
+{# Manual decision buttons for a candidate pair. Needs `a`, `b` (ids) and `score`. #}
+<form method="post" action="{{ url_for('decide') }}" class="actions">
+  <input type="hidden" name="a" value="{{ a }}">
+  <input type="hidden" name="b" value="{{ b }}">
+  <input type="hidden" name="puntuacio" value="{{ score }}">
+  <input type="hidden" name="tornar" value="{{ request.full_path }}">
+  <button name="decisio" value="mateix" title="Fusiona'ls: a partir d'ara es comparen com un sol producte">Mateix producte</button>
+  <button name="decisio" value="diferent" class="bad" title="No es tornarà a suggerir">Són diferents</button>
+</form>

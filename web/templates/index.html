@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ query or "Cercador" }}{% endblock %}
+{% block content %}
+<form class="filters panel" method="get" action="{{ url_for('index') }}">
+  <input type="search" name="q" value="{{ query }}" placeholder="Cerca un producte, marca o EAN (p. ex. leche entera)" autofocus>
+  {% for mid, m in cat.markets.items() %}
+    <label><input type="checkbox" name="super" value="{{ mid }}" {{ 'checked' if mid in selected }}> {{ m.nom }}</label>
+  {% endfor %}
+  <label><input type="checkbox" name="comparables" value="1" {{ 'checked' if comparables }}> Només a 2+ supermercats</label>
+  <input type="hidden" name="probables" value="0">
+  <label title="Mostra productes sense EAN que probablement són el mateix, segons el llindar"><input type="checkbox" name="probables" value="1" {{ 'checked' if probable }}> Inclou coincidències probables</label>
+  <label>Ordre
+    <select name="ordre">
+      <option value="nom" {{ 'selected' if sort == 'nom' }}>Nom</option>
+      <option value="diferencia" {{ 'selected' if sort == 'diferencia' }}>Més diferència de preu</option>
+      <option value="preu" {{ 'selected' if sort == 'preu' }}>Més barat</option>
+    </select>
+  </label>
+  <button>Cerca</button>
+</form>
+
+<p class="muted small">
+  {{ total }} producte{{ 's' if total != 1 }}{% if selected %} presents a {{ selected | map('extract', cat.markets) | map(attribute='nom') | join(' i ') }}{% endif %}.
+  {% if probable %}Les coincidències probables (<span class="badge prob">0,72</span>) són suggeriments amb puntuació ≥ {{ '%.2f' % threshold }}, no confirmats: confirma-les o rebutja-les a la fitxa del producte o a <a href="{{ url_for('review') }}">Revisió</a>.{% endif %}
+  {% if cat.latest_date %}Últimes dades: {{ cat.latest_date }}.{% endif %}
+</p>
+
+{% if rows %}
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Producte</th>
+      {% for mid, m in cat.markets.items() %}<th class="num">{{ m.nom }}</th>{% endfor %}
+      <th class="num">Diferència</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>
+        <a href="{{ url_for('product', product_id=row.product.id) }}">{{ row.product.name }}</a>
+        <span class="sub">{{ row.product.brand or '' }}{% if row.product.ean %} · EAN {{ row.product.ean }}{% endif %}</span>
+        <div class="markets">
+          {% for mid, match in row.matches.items() %}
+            {% if match.score is none %}
+              <span class="badge ok" title="Confirmat (mateix producte)">{{ cat.markets[mid].nom }}</span>
+            {% else %}
+              <span class="badge prob" title="Probable: {{ match.offer.name }} (puntuació {{ '%.2f' % match.score }})">{{ cat.markets[mid].nom }} {{ '%.2f' % match.score }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </td>
+      {% for mid in cat.markets %}
+        {% set match = row.matches.get(mid) %}
+        {% if match %}
+          <td class="num {{ 'cheapest' if row.cheapest == mid }}">
+            <span class="price">{{ match.offer.price | euros }}</span>
+            {% if match.offer.unit_price %}<span class="sub">{{ match.offer.unit_price | euros }}{{ match.product.unit | unit_label }}</span>{% endif %}
+            {% if match.offer.promo %}<span class="sub"><span class="badge promo">{{ match.offer.promo }}</span></span>{% endif %}
+            {% if match.offer.club_price %}<span class="sub">Club {{ match.offer.club_price | euros }}</span>{% endif %}
+            {% if match.score is not none %}<span class="sub" title="{{ match.offer.name }}">probable</span>{% endif %}
+            {% if match.offer.date and match.offer.date != cat.latest_date %}<span class="sub">{{ match.offer.date }}</span>{% endif %}
+          </td>
+        {% else %}
+          <td class="num muted">–</td>
+        {% endif %}
+      {% endfor %}
+      <td class="num">{% if row.spread is not none %}{{ row.spread | string | replace('.', ',') }} %{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% include "_pager.html" %}
+{% else %}
+<div class="panel empty">Cap producte coincideix amb la cerca.</div>
+{% endif %}
+{% endblock %}

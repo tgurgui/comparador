@@ -1,0 +1,8 @@
+{% if pages > 1 %}
+{% set args = request.args.to_dict(flat=False) %}
+<div class="pager">
+  {% if page > 1 %}<a href="{{ url_for(request.endpoint, **dict(args, pagina=page - 1)) }}">← Anterior</a>{% endif %}
+  <span class="muted small">Pàgina {{ page }} de {{ pages }}</span>
+  {% if page < pages %}<a href="{{ url_for(request.endpoint, **dict(args, pagina=page + 1)) }}">Següent →</a>{% endif %}
+</div>
+{% endif %}

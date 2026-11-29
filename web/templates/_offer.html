@@ -1,0 +1,15 @@
+{# One product as a card: its chains, names, formats and latest prices. Needs `p` (Product) and `cat`. #}
+<div>
+  <a href="{{ url_for('product', product_id=p.id) }}"><strong>{{ p.name }}</strong></a>
+  <span class="sub">{{ p.brand or '' }}{% if p.ean %} · EAN {{ p.ean }}{% endif %}{% if p.qty %} · {{ ('%g' % p.qty) | replace('.', ',') }} {{ p.unit }}{% endif %}</span>
+  {% for mid, o in p.offers.items() %}
+    <div class="small" style="margin-top:6px">
+      <span class="badge ok">{{ cat.markets[mid].nom }}</span>
+      {{ o.name }}{% if o.format %} <span class="muted">· {{ o.format }}</span>{% endif %}
+      <br><span class="price">{{ o.price | euros }}</span>
+      {% if o.unit_price %}<span class="muted">({{ o.unit_price | euros }}{{ p.unit | unit_label }})</span>{% endif %}
+      {% if o.promo %}<span class="badge promo">{{ o.promo }}</span>{% endif %}
+      {% if o.club_price %}<span class="muted">· Club {{ o.club_price | euros }}</span>{% endif %}
+    </div>
+  {% endfor %}
+</div>

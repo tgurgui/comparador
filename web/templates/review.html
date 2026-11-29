@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Revisió{% endblock %}
+{% block content %}
+<h2>Revisió d'emparellaments</h2>
+<p class="muted small">
+  Parelles de productes de supermercats diferents, sense EAN comú, amb una similitud de nom ≥ {{ '%.2f' % threshold }}
+  (format compatible, ±15 %). Hi ha {{ total }} parelles per revisar amb aquest llindar.
+  En confirmar-ne una, els dos productes es fusionen i es comparen com un de sol; si la rebutges, no es tornarà a suggerir.
+</p>
+<form class="filters panel" method="get" action="{{ url_for('review') }}">
+  <input type="search" name="q" value="{{ query }}" placeholder="Filtra per nom">
+  <button>Filtra</button>
+</form>
+{% if pairs %}
+  {% for score, a, b in pairs %}
+  <div class="panel pair" style="grid-template-columns: 1fr 1fr auto">
+    {% with p = a %}{% include "_offer.html" %}{% endwith %}
+    {% with p = b %}{% include "_offer.html" %}{% endwith %}
+    <div>
+      <div style="margin-bottom:6px"><span class="score">{{ '%.2f' % score }}</span> <span class="muted small">puntuació</span></div>
+      {% with a = a.id, b = b.id %}{% include "_decide.html" %}{% endwith %}
+    </div>
+  </div>
+  {% endfor %}
+  {% include "_pager.html" %}
+{% else %}
+  <div class="panel empty">No hi ha parelles per revisar amb aquest llindar.</div>
+{% endif %}
+{% endblock %}

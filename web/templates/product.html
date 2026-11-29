@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ prod.name }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{{ url_for('index') }}">← Cercador</a></p>
+<h2>{{ prod.name }}</h2>
+<p class="muted small">
+  {{ prod.brand or 'Sense marca' }}
+  {% if prod.ean %} · EAN {{ prod.ean }}{% endif %}
+  {% if prod.category %} · {{ prod.category }}{% endif %}
+  {% if prod.qty %} · {{ ('%g' % prod.qty) | replace('.', ',') }} {{ prod.unit }}{% endif %}
+</p>
+
+<h3>On es ven</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Supermercat</th><th>Nom a la web</th><th>Format</th><th class="num">Preu</th><th class="num">Preu unitari</th><th>Promoció</th><th class="num">Club</th><th>Data</th><th>Emparellament</th></tr></thead>
+  <tbody>
+  {% for mid, m in row.matches.items() %}
+    {% set o = m.offer %}
+    <tr class="{{ 'cheapest' if row.cheapest == mid }}">
+      <td><strong>{{ cat.markets[mid].nom }}</strong></td>
+      <td>{% if o.url %}<a href="{{ o.url }}" rel="noreferrer noopener" target="_blank">{{ o.name }}</a>{% else %}{{ o.name }}{% endif %}
+        <span class="sub">SKU {{ o.sku }}{% if o.ean %} · EAN {{ o.ean }}{% endif %}</span></td>
+      <td>{{ o.format or '–' }}</td>
+      <td class="num price">{{ o.price | euros }}</td>
+      <td class="num">{% if o.unit_price %}{{ o.unit_price | euros }}{{ prod.unit | unit_label }}{% else %}–{% endif %}</td>
+      <td>{% if o.promo %}<span class="badge promo">{{ o.promo }}</span>{% endif %}</td>
+      <td class="num">{{ o.club_price | euros if o.club_price else '–' }}</td>
+      <td>{{ o.date or '–' }}</td>
+      <td>{% if o.verified %}<span class="badge ok">Confirmat</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h3>Possibles equivalents a altres supermercats</h3>
+<p class="muted small">Productes sense EAN comú amb una puntuació de similitud ≥ {{ '%.2f' % threshold }}. Canvia el llindar a dalt per veure'n més o menys. Res no es fusiona sense la teva confirmació.</p>
+{% if candidates %}
+  {% for score, other in candidates %}
+  <div class="panel pair">
+    <div><span class="score">{{ '%.2f' % score }}</span> <span class="muted small">puntuació</span></div>
+    {% with p = other %}{% include "_offer.html" %}{% endwith %}
+    {% with a = prod.id, b = other.id %}{% include "_decide.html" %}{% endwith %}
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="panel empty">Cap candidat per sobre del llindar.</div>
+{% endif %}
+
+<h3>Històric de preus</h3>
+{% if history %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Data</th><th>Supermercat</th><th>Tipus</th><th class="num">Preu</th><th class="num">Preu unitari</th><th>Promoció</th><th></th></tr></thead>
+  <tbody>
+  {% for h in history %}
+    <tr>
+      <td>{{ h.data }}</td>
+      <td>{{ market_names.get(h.supermercat, h.supermercat) }}</td>
+      <td>{{ {'habitual': 'Habitual', 'oferta': 'Oferta', 'fidelitzacio': 'Club'}.get(h.tipus_preu, h.tipus_preu) }}</td>
+      <td class="num">{{ ('%.2f' % h.preu) | replace('.', ',') }} €</td>
+      <td class="num">{% if h.preu_unitari == h.preu_unitari and h.preu_unitari is not none %}{{ ('%.2f' % h.preu_unitari) | replace('.', ',') }} €{{ prod.unit | unit_label }}{% else %}–{% endif %}</td>
+      <td>{{ h.oferta or '' }}</td>
+      <td>{% if not h.verificat %}<span class="badge promo" title="Canvi > 50 %: fora de l'anàlisi">sospitós</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+  <div class="panel empty">Sense preus registrats.</div>
+{% endif %}
+{% endblock %}
