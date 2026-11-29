@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sqlite3
 from collections.abc import Iterable
 from datetime import date, datetime
@@ -11,7 +12,8 @@ from scrapers.base import ScrapedProduct, Scraper
 from scrapers.units import unit_price_cents
 
 DB_DIR = Path(__file__).resolve().parent
-DEFAULT_DB_PATH = DB_DIR / "preus.db"
+# COMPARADOR_DB lets Docker keep the database on a host volume.
+DEFAULT_DB_PATH = Path(os.environ.get("COMPARADOR_DB") or DB_DIR / "preus.db")
 SCHEMA_PATH = DB_DIR / "schema.sql"
 
 # A day-to-day change larger than this marks the price as suspicious.
@@ -19,6 +21,7 @@ ANOMALY_THRESHOLD = 0.5
 
 
 def connect(path: Path | str = DEFAULT_DB_PATH) -> sqlite3.Connection:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")

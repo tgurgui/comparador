@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sqlite3
 import sys
 from datetime import date, datetime
@@ -29,8 +30,9 @@ from scrapers import SCRAPERS
 from scrapers.base import BlockedError, Fetcher, RobotsDisallowedError, Scraper, read_capture
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_CAPTURES = ROOT / "captures"
-LOG_DIR = ROOT / "logs"
+# Overridable so Docker can keep captures and logs on a host volume.
+DEFAULT_CAPTURES = Path(os.environ.get("COMPARADOR_CAPTURES") or ROOT / "captures")
+LOG_DIR = Path(os.environ.get("COMPARADOR_LOGS") or ROOT / "logs")
 
 log = logging.getLogger("run_daily")
 
@@ -115,7 +117,7 @@ def run_one(
 
 
 def setup_logging(verbose: bool) -> None:
-    LOG_DIR.mkdir(exist_ok=True)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
     handlers: list[logging.Handler] = [
         logging.StreamHandler(),
         logging.FileHandler(LOG_DIR / "run_daily.log", encoding="utf-8"),
