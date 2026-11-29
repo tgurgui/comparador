@@ -1,5 +1,5 @@
 # Image for running the price comparator on a Linux server.
-# Data (database, captures, logs) lives in /data, mounted from the host.
+# Data (database, captures, logs, manual-import inbox) lives in /data, mounted from the host.
 FROM python:3.12-slim
 
 # tzdata so local time (dates of captures and runs) is Barcelona time.
@@ -12,7 +12,8 @@ ENV TZ=Europe/Madrid \
     PYTHONUNBUFFERED=1 \
     COMPARADOR_DB=/data/db/preus.db \
     COMPARADOR_CAPTURES=/data/captures \
-    COMPARADOR_LOGS=/data/logs
+    COMPARADOR_LOGS=/data/logs \
+    COMPARADOR_ENTRADES=/data/entrades
 
 WORKDIR /app
 
@@ -22,6 +23,7 @@ RUN pip install --no-cache-dir $(python -c "import tomllib; print(' '.join(tomll
 
 # The code runs from /app (not installed as a package).
 COPY scrapers ./scrapers
+COPY importers ./importers
 COPY matching ./matching
 COPY db/__init__.py db/store.py db/schema.sql ./db/
 COPY analysis ./analysis

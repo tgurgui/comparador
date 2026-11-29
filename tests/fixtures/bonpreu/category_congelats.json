@@ -1,0 +1,854 @@
+{
+ "productGroups": [
+  {
+   "type": "on_offer",
+   "decoratedProducts": [
+    {
+     "productId": "706aec3a-50f1-4090-b590-1d02a2f336d7",
+     "retailerProductId": "07967",
+     "type": "REGULAR",
+     "name": "PESCAR Gamba llagostinera N.2",
+     "brand": "PESCAR",
+     "packSizeDescription": "2kg",
+     "price": {
+      "amount": "21.99",
+      "currency": "EUR"
+     },
+     "unitPrice": {
+      "price": {
+       "amount": "11.00",
+       "currency": "EUR"
+      },
+      "unit": "fop.price.per.kg",
+      "unitName": "PER_1KG"
+     },
+     "available": true,
+     "promotions": [
+      {
+       "promoId": "76958a66-0213-4b04-9c31-522af3232f8b",
+       "retailerPromotionId": "220407",
+       "description": "Lot estalvi a 21,99 euros/lot. Clica aquí",
+       "type": "OFFER",
+       "presentationMode": "DEFAULT",
+       "limitReached": false
+      }
+     ],
+     "taxCodesDisplayNames": [],
+     "imageConfig": {
+      "availableFormats": [
+       "jpg",
+       "webp"
+      ],
+      "availableResolutions": [
+       "100x100",
+       "150x150",
+       "200x200",
+       "300x300",
+       "350x350",
+       "410x410",
+       "500x500",
+       "640x640",
+       "800x800",
+       "960x960",
+       "1120x1120",
+       "1280x1280"
+      ]
+     },
+     "imageIds": [
+      "97fece38-42a6-4968-8a03-bcd6acdf216b"
+     ],
+     "imagePaths": [
+      "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/97fece38-42a6-4968-8a03-bcd6acdf216b"
+     ],
+     "iconAttributes": [
+      {
+       "label": "Congelat",
+       "file": "frozen-icon"
+      }
+     ],
+     "icons": [],
+     "timeRestricted": false,
+     "alternatives": [],
+     "isInCurrentCatalog": true,
+     "retailerFinancingPlanIds": [],
+     "alcohol": false,
+     "categoryPath": [
+      "Ofertes",
+      "Lots estalvi"
+     ],
+     "isNew": false
+    },
+    {
+     "productId": "5cdea0aa-6538-4467-aba8-78ea6d499ec0",
+     "retailerProductId": "28679",
+     "type": "REGULAR",
+     "name": "PICCOLINIS Mini pizzes de pernil dolç i formatge",
+     "brand": "PICCOLINIS",
+     "packSizeDescription": "0.27kg",
+     "price": {
+      "amount": "4.25",
+      "currency": "EUR"
+     },
+     "unitPrice": {
+      "price": {
+       "amount": "15.74",
+       "currency": "EUR"
+      },
+      "unit": "fop.price.per.kg",
+      "unitName": "PER_1KG"
+     },
+     "available": true,
+     "promotions": [
+      {
+       "promoId": "a22d01ba-f54c-4dd3-8c9d-e4cf7a88c218",
+       "retailerPromotionId": "221435",
+       "description": "2a unitat 50% de descompte",
+       "type": "OFFER",
+       "presentationMode": "DEFAULT",
+       "requiredProductQuantity": 2,
+       "limitReached": false
+      }
+     ],
+     "taxCodesDisplayNames": [],
+     "imageConfig": {
+      "availableFormats": [
+       "jpg",
+       "webp"
+      ],
+      "availableResolutions": [
+       "100x100",
+       "150x150",
+       "200x200",
+       "300x300",
+       "350x350",
+       "410x410",
+       "500x500",
+       "640x640",
+       "800x800",
+       "960x960",
+       "1120x1120",
+       "1280x1280"
+      ]
+     },
+     "imageIds": [
+      "6acf41f0-caec-4338-ae38-38a953acd2a6"
+     ],
+     "imagePaths": [
+      "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/6acf41f0-caec-4338-ae38-38a953acd2a6"
+     ],
+     "iconAttributes": [
+      {
+       "label": "Congelat",
+       "file": "frozen-icon"
+      }
+     ],
+     "icons": [],
+     "timeRestricted": false,
+     "alternatives": [],
+     "isInCurrentCatalog": true,
+     "retailerFinancingPlanIds": [],
+     "alcohol": false,
+     "categoryPath": [
+      "Congelats",
+      "Pizzes i paninis"
+     ],
+     "isNew": false
+    }
+   ],
+   "otherProductIds": [
+    "980068bd-dae4-447b-b814-7eb5a3948544",
+    "8581e5a2-d106-4910-b91a-8cda270f272a",
+    "41eac32e-fd3f-41e3-b9ff-2f9b6eaacdad"
+   ],
+   "name": "fop.headertitle.onoffer",
+   "clusterCategories": []
+  }
+ ],
+ "metadata": {
+  "nextPageToken": "030f000c-cf1f-4835-8d8a-2a564a030547"
+ },
+ "additionalPageInfo": {
+  "categories": [
+   {
+    "childCategories": [],
+    "name": "Peixos i mariscos",
+    "categoryId": "3d9ecb77-b427-4929-9f21-ba05ca7994b0",
+    "productCount": 113,
+    "imageProductId": "c3ebcf66-2b77-4e6d-9002-44b155dbb803",
+    "breadcrumbs": [
+     {
+      "name": "Congelats",
+      "categoryId": "79a52e84-e446-47fb-b032-dfa044ecb779",
+      "retailerCategoryId": "04"
+     },
+     {
+      "name": "Peixos i mariscos",
+      "categoryId": "3d9ecb77-b427-4929-9f21-ba05ca7994b0",
+      "retailerCategoryId": "0401"
+     }
+    ],
+    "retailerCategoryId": "0401"
+   }
+  ],
+  "filters": [
+   {
+    "filterId": "boolean",
+    "label": "boolean",
+    "attributes": [
+     {
+      "filterAttributeId": "onOffer",
+      "label": "onOffer",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "new",
+      "label": "new",
+      "selected": false
+     }
+    ],
+    "type": "BOOLEAN"
+   },
+   {
+    "filterId": "brands",
+    "label": "brands",
+    "attributes": [
+     {
+      "filterAttributeId": "BONPREU",
+      "label": "BONPREU",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "FINDUS",
+      "label": "FINDUS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "FERRER",
+      "label": "FERRER",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PESCANOVA",
+      "label": "PESCANOVA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "CRISTALLINO",
+      "label": "CRISTALLINO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "RISTORANTE",
+      "label": "RISTORANTE",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "ARDO",
+      "label": "ARDO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "VERLEAL",
+      "label": "VERLEAL",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "FORNO DI PIETRA",
+      "label": "FORNO DI PIETRA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PIRINEUS",
+      "label": "PIRINEUS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "MAGNUM",
+      "label": "MAGNUM",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "LA COCINERA",
+      "label": "LA COCINERA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "MCCAIN",
+      "label": "MCCAIN",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "IFA",
+      "label": "IFA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "EXKIMO",
+      "label": "EXKIMO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "HÄAGEN-DAZS",
+      "label": "HÄAGEN-DAZS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "COCINARTE",
+      "label": "COCINARTE",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PICCOLINIS",
+      "label": "PICCOLINIS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "ORIENTAL MARKET",
+      "label": "ORIENTAL MARKET",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "FRIPOZO",
+      "label": "FRIPOZO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "ITALPIZZA",
+      "label": "ITALPIZZA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "SUSHI KING",
+      "label": "SUSHI KING",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PATET",
+      "label": "PATET",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "MAHESO",
+      "label": "MAHESO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "CN",
+      "label": "CN",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "CORNETTO",
+      "label": "CORNETTO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "GOURMET",
+      "label": "GOURMET",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PETRAS",
+      "label": "PETRAS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "ESSENTIAL",
+      "label": "ESSENTIAL",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PRELI",
+      "label": "PRELI",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "SALT DEL SALLENT",
+      "label": "SALT DEL SALLENT",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PESCAR",
+      "label": "PESCAR",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "ICELANDIC",
+      "label": "ICELANDIC",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "CASA DI MAMA",
+      "label": "CASA DI MAMA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "LA COCINA DE SENÉN",
+      "label": "LA COCINA DE SENÉN",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PANNINI",
+      "label": "PANNINI",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "MORDI&GODI",
+      "label": "MORDI&GODI",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "SCHÄR",
+      "label": "SCHÄR",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "BEN&JERRY'S",
+      "label": "BEN&JERRY'S",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "LAWA",
+      "label": "LAWA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PASTIOLOT",
+      "label": "PASTIOLOT",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "CARTE D'OR",
+      "label": "CARTE D'OR",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "TANGRAM",
+      "label": "TANGRAM",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "NESTLÉ",
+      "label": "NESTLÉ",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "CONGELADOS NAVARRA",
+      "label": "CONGELADOS NAVARRA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "ATUNLO",
+      "label": "ATUNLO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "GLAS",
+      "label": "GLAS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "SPRIM",
+      "label": "SPRIM",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "DE CECCO",
+      "label": "DE CECCO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PICKERS MCCAIN",
+      "label": "PICKERS MCCAIN",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "LOTUS BISCOFF",
+      "label": "LOTUS BISCOFF",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "NIJI",
+      "label": "NIJI",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "RUSTICA",
+      "label": "RUSTICA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "LA GULA DEL NORTE®",
+      "label": "LA GULA DEL NORTE®",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "OREO",
+      "label": "OREO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "HEURA",
+      "label": "HEURA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "KINDER BUENO",
+      "label": "KINDER BUENO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "NUTELLA",
+      "label": "NUTELLA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "KOLDFIN",
+      "label": "KOLDFIN",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "AIROS",
+      "label": "AIROS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "EUROPACIFICO",
+      "label": "EUROPACIFICO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "CALIPPO",
+      "label": "CALIPPO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "COMTESSA",
+      "label": "COMTESSA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "NESTLÉ MAXIBON",
+      "label": "NESTLÉ MAXIBON",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "NORTINDAL",
+      "label": "NORTINDAL",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "BON PREU",
+      "label": "BON PREU",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "IBERCOOK",
+      "label": "IBERCOOK",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "DR.OETKER",
+      "label": "DR.OETKER",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "SHIKOU",
+      "label": "SHIKOU",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "F.FERRER",
+      "label": "F.FERRER",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PASTIBON",
+      "label": "PASTIBON",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "LA CULINARIA",
+      "label": "LA CULINARIA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "LA CASA DE LA PIZZA",
+      "label": "LA CASA DE LA PIZZA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "ARISTEUS",
+      "label": "ARISTEUS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "FANDICOSTA",
+      "label": "FANDICOSTA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PINK ALBATROSS",
+      "label": "PINK ALBATROSS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "SAN MARTIN",
+      "label": "SAN MARTIN",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "FRIGO",
+      "label": "FRIGO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "SOLERO",
+      "label": "SOLERO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "TERRITORI",
+      "label": "TERRITORI",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "DRACULA",
+      "label": "DRACULA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "FERRERO",
+      "label": "FERRERO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "URKABE",
+      "label": "URKABE",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "FERRERO ROCHER",
+      "label": "FERRERO ROCHER",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "NESTLÉ PIRULO",
+      "label": "NESTLÉ PIRULO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "SMILEAT",
+      "label": "SMILEAT",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "KRISSIA",
+      "label": "KRISSIA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "LOARRE",
+      "label": "LOARRE",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "NESTLÉ EXTREME",
+      "label": "NESTLÉ EXTREME",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "BUITONI",
+      "label": "BUITONI",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "MARTIKO",
+      "label": "MARTIKO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "LA MENORQUINA",
+      "label": "LA MENORQUINA",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "DR. OETKER",
+      "label": "DR. OETKER",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "IRENE",
+      "label": "IRENE",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "FILIPINOS",
+      "label": "FILIPINOS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "NORDWIK",
+      "label": "NORDWIK",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "ROYAL",
+      "label": "ROYAL",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "ALBAL",
+      "label": "ALBAL",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "CAPRICHOS DL PALADAR",
+      "label": "CAPRICHOS DL PALADAR",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "MENORQUINA",
+      "label": "MENORQUINA",
+      "selected": false
+     }
+    ],
+    "type": "BRANDS"
+   },
+   {
+    "filterId": "dietaryAndLifestyle",
+    "label": "Característiques",
+    "attributes": [
+     {
+      "filterAttributeId": "bpBrand",
+      "label": "Marca Bonpreu",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "eco",
+      "label": "Eco",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "glutenFree",
+      "label": "Sense gluten",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "lactoseFree",
+      "label": "Sense lactosa",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "milkFree",
+      "label": "Sense llet",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "eggFree",
+      "label": "Sense ou",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "sulphitesFree",
+      "label": "Sense sulfits",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "nutFree",
+      "label": "Sense fruits secs",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "soyaFree",
+      "label": "Sense soja",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "regionalProduct",
+      "label": "Producte Km0",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "vegetarian",
+      "label": "Vegetarià",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "vegan",
+      "label": "Vegà",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "animalWelfare",
+      "label": "Benestar animal",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "xxl",
+      "label": "XXL",
+      "selected": false
+     }
+    ],
+    "type": "RETAILER"
+   }
+  ],
+  "advertisingBanners": [],
+  "breadcrumb": [
+   {
+    "name": "Congelats",
+    "categoryId": "79a52e84-e446-47fb-b032-dfa044ecb779",
+    "retailerCategoryId": "04"
+   }
+  ],
+  "sortOptions": [
+   {
+    "sortOptionId": "favorite",
+    "messageKey": "sorting.option.favorite",
+    "selected": true
+   },
+   {
+    "sortOptionId": "pricePerAscending",
+    "messageKey": "sorting.option.price.per.ascending",
+    "selected": false
+   },
+   {
+    "sortOptionId": "pricePerDescending",
+    "messageKey": "sorting.option.price.per.descending",
+    "selected": false
+   },
+   {
+    "sortOptionId": "priceAscending",
+    "messageKey": "sorting.option.price.ascending",
+    "selected": false
+   },
+   {
+    "sortOptionId": "priceDescending",
+    "messageKey": "sorting.option.price.descending",
+    "selected": false
+   }
+  ],
+  "currentCategory": {
+   "name": "Congelats",
+   "categoryId": "79a52e84-e446-47fb-b032-dfa044ecb779",
+   "productCount": 603,
+   "imageProductId": "c68a6e04-8ad0-4877-bbb1-13c85a66b893",
+   "retailerCategoryId": "04"
+  }
+ },
+ "missedPromotions": [
+  {
+   "promoId": "c4bafb16-020e-4b99-a5e6-f89af1cfc980",
+   "retailerPromotionId": "221547",
+   "countBy": "ALL_PRODUCTS",
+   "counters": [
+    {
+     "productIds": [
+      "99861e54-5d8b-45ea-81f8-228d2b38e68e"
+     ],
+     "requiredProductQuantity": 2
+    }
+   ]
+  }
+ ]
+}

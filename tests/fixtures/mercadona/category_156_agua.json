@@ -1,0 +1,244 @@
+{
+ "id": 156,
+ "name": "Agua",
+ "order": 8,
+ "layout": 1,
+ "published": true,
+ "is_extended": false,
+ "categories": [
+  {
+   "id": 525,
+   "name": "Agua sin gas",
+   "order": 8,
+   "layout": 2,
+   "published": true,
+   "is_extended": false,
+   "image": null,
+   "subtitle": null,
+   "products": [
+    {
+     "id": "28039",
+     "slug": "agua-mineral-grande-font-agudes-mineralizacion-debil-garrafa",
+     "limit": 999,
+     "badges": {
+      "is_water": true,
+      "requires_age_check": false
+     },
+     "status": null,
+     "packaging": "Garrafa",
+     "published": true,
+     "share_url": "https://tienda.mercadona.es/product/28039/agua-mineral-grande-font-agudes-mineralizacion-debil-garrafa",
+     "thumbnail": "https://prod-mercadona.imgix.net/images/8c20087ca03fb0bb9f650477bf9cd281.jpg?fit=crop&h=300&w=300",
+     "categories": [
+      {
+       "id": 18,
+       "name": "Agua y refrescos",
+       "level": 0,
+       "order": 8
+      }
+     ],
+     "display_name": "Agua mineral grande Font Agudes",
+     "main_feature": "",
+     "unavailable_from": null,
+     "price_instructions": {
+      "iva": null,
+      "is_new": false,
+      "is_pack": false,
+      "pack_size": null,
+      "unit_name": null,
+      "unit_size": 8.0,
+      "bulk_price": "0.12",
+      "unit_price": "0.95",
+      "approx_size": false,
+      "size_format": "l",
+      "total_units": null,
+      "unit_selector": true,
+      "bunch_selector": false,
+      "drained_weight": null,
+      "selling_method": 0,
+      "tax_percentage": "10.000",
+      "price_decreased": false,
+      "reference_price": "0.119",
+      "min_bunch_amount": 1.0,
+      "reference_format": "L",
+      "previous_unit_price": null,
+      "increment_bunch_amount": 1.0
+     },
+     "unavailable_weekdays": [],
+     "is_new_arrival": false
+    },
+    {
+     "id": "26992",
+     "slug": "agua-mineral-grande-font-agudes-mineralizacion-debil-pack-6",
+     "limit": 999,
+     "badges": {
+      "is_water": true,
+      "requires_age_check": false
+     },
+     "status": null,
+     "packaging": null,
+     "published": true,
+     "share_url": "https://tienda.mercadona.es/product/26992/agua-mineral-grande-font-agudes-mineralizacion-debil-pack-6",
+     "thumbnail": "https://prod-mercadona.imgix.net/images/3989dbef7a6516c14c04ced68d6951a6.jpg?fit=crop&h=300&w=300",
+     "categories": [
+      {
+       "id": 18,
+       "name": "Agua y refrescos",
+       "level": 0,
+       "order": 8
+      }
+     ],
+     "display_name": "Agua mineral grande Font Agudes",
+     "main_feature": "",
+     "unavailable_from": null,
+     "price_instructions": {
+      "iva": null,
+      "is_new": false,
+      "is_pack": true,
+      "pack_size": 1.5,
+      "unit_name": "botellas",
+      "unit_size": 9.0,
+      "bulk_price": "0.18",
+      "unit_price": "1.62",
+      "approx_size": false,
+      "size_format": "l",
+      "total_units": 6,
+      "unit_selector": true,
+      "bunch_selector": false,
+      "drained_weight": null,
+      "selling_method": 0,
+      "tax_percentage": "10.000",
+      "price_decreased": false,
+      "reference_price": "0.180",
+      "min_bunch_amount": 1.0,
+      "reference_format": "L",
+      "previous_unit_price": null,
+      "increment_bunch_amount": 1.0
+     },
+     "unavailable_weekdays": [],
+     "is_new_arrival": false
+    },
+    {
+     "id": "27350",
+     "slug": "agua-mineral-grande-font-vella-mineralizacion-debil-pack-6",
+     "limit": 999,
+     "badges": {
+      "is_water": true,
+      "requires_age_check": false
+     },
+     "status": null,
+     "packaging": null,
+     "published": true,
+     "share_url": "https://tienda.mercadona.es/product/27350/agua-mineral-grande-font-vella-mineralizacion-debil-pack-6",
+     "thumbnail": "https://prod-mercadona.imgix.net/images/ea42298110c6953182756caa154348b4.jpg?fit=crop&h=300&w=300",
+     "categories": [
+      {
+       "id": 18,
+       "name": "Agua y refrescos",
+       "level": 0,
+       "order": 8
+      }
+     ],
+     "display_name": "Agua mineral grande Font Vella",
+     "main_feature": "",
+     "unavailable_from": null,
+     "price_instructions": {
+      "iva": null,
+      "is_new": false,
+      "is_pack": true,
+      "pack_size": 1.5,
+      "unit_name": "botellas",
+      "unit_size": 9.0,
+      "bulk_price": "0.45",
+      "unit_price": "4.02",
+      "approx_size": false,
+      "size_format": "l",
+      "total_units": 6,
+      "unit_selector": true,
+      "bunch_selector": false,
+      "drained_weight": null,
+      "selling_method": 0,
+      "tax_percentage": "10.000",
+      "price_decreased": false,
+      "reference_price": "0.447",
+      "min_bunch_amount": 1.0,
+      "reference_format": "L",
+      "previous_unit_price": "        4.44",
+      "increment_bunch_amount": 1.0
+     },
+     "unavailable_weekdays": [],
+     "availability_restrictions": null,
+     "is_new_arrival": false
+    }
+   ]
+  },
+  {
+   "id": 528,
+   "name": "Agua con gas",
+   "order": 8,
+   "layout": 2,
+   "published": true,
+   "is_extended": false,
+   "image": null,
+   "subtitle": null,
+   "products": [
+    {
+     "id": "28185",
+     "slug": "agua-mineral-con-gas-pequena-vichy-catalan-pack-6",
+     "limit": 999,
+     "badges": {
+      "is_water": true,
+      "requires_age_check": false
+     },
+     "status": null,
+     "packaging": "Pack-6",
+     "published": true,
+     "share_url": "https://tienda.mercadona.es/product/28185/agua-mineral-con-gas-pequena-vichy-catalan-pack-6",
+     "thumbnail": "https://prod-mercadona.imgix.net/images/e3a005d4a975650af9c856bc99cce6d6.jpg?fit=crop&h=300&w=300",
+     "categories": [
+      {
+       "id": 18,
+       "name": "Agua y refrescos",
+       "level": 0,
+       "order": 8
+      }
+     ],
+     "display_name": "Agua mineral con gas pequeña Vichy Catalan",
+     "main_feature": null,
+     "unavailable_from": null,
+     "price_instructions": {
+      "iva": null,
+      "is_new": false,
+      "is_pack": true,
+      "pack_size": 0.3,
+      "unit_name": "botellas",
+      "unit_size": 1.8,
+      "bulk_price": "3.61",
+      "unit_price": "6.49",
+      "approx_size": false,
+      "size_format": "l",
+      "total_units": 6,
+      "unit_selector": true,
+      "bunch_selector": false,
+      "drained_weight": null,
+      "selling_method": 0,
+      "tax_percentage": "10.000",
+      "price_decreased": false,
+      "reference_price": "3.606",
+      "min_bunch_amount": 1.0,
+      "reference_format": "L",
+      "previous_unit_price": null,
+      "increment_bunch_amount": 1.0
+     },
+     "unavailable_weekdays": [],
+     "is_new_arrival": false
+    }
+   ]
+  }
+ ],
+ "next_category": {
+  "id": 163,
+  "name": "Isotónico y energético"
+ },
+ "chips": null
+}

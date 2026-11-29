@@ -1,0 +1,375 @@
+{
+ "products": [
+  {
+   "productId": "bf4b98e2-b6ce-4c0a-9a5d-b7e3314d69c4",
+   "retailerProductId": "20538",
+   "type": "REGULAR",
+   "name": "ALBAL Film transparent 30 metres",
+   "brand": "ALBAL",
+   "packSizeDescription": "30m",
+   "price": {
+    "amount": "2.45",
+    "currency": "EUR"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "0.08",
+     "currency": "EUR"
+    },
+    "unit": "fop.price.per.meter",
+    "unitName": "PER_1M"
+   },
+   "available": true,
+   "promotions": [
+    {
+     "promoId": "06b4ee24-c1de-4916-b7c0-acb09b07480b",
+     "retailerPromotionId": "OF20538_2611170001",
+     "description": "Abans 2,69€",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "244d84d7-c09f-4c2c-8b08-1543554e2e74"
+   ],
+   "imagePaths": [
+    "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/244d84d7-c09f-4c2c-8b08-1543554e2e74"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Neteja de la llar",
+    "Conservació d'aliments",
+    "Paper film"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "286a4c86-b583-439a-a185-4bf90c81849d",
+   "retailerProductId": "09091",
+   "type": "REGULAR",
+   "name": " Calçots Km0 manat",
+   "brand": "",
+   "price": {
+    "amount": "5.29",
+    "currency": "EUR"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "5.29",
+     "currency": "EUR"
+    },
+    "unit": "fop.price.per.each",
+    "unitName": "EACH"
+   },
+   "available": true,
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "923642be-0a3b-4fe9-92cb-6e481ab2b76e"
+   ],
+   "imagePaths": [
+    "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/923642be-0a3b-4fe9-92cb-6e481ab2b76e"
+   ],
+   "iconAttributes": [
+    {
+     "label": "Km0",
+     "file": "regionalProduct"
+    }
+   ],
+   "icons": [],
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Productes Km0",
+    "Frescos",
+    "Fruites i verdures",
+    "Verdura"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "7e66fc0b-6a4a-4d25-b678-ad79900639b4",
+   "retailerProductId": "07304",
+   "type": "CATCHWEIGHT",
+   "name": " Pastanaga 1 u.",
+   "brand": "",
+   "packSizeDescription": "70g - 180g",
+   "price": {
+    "amount": "0.16",
+    "currency": "EUR"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "1.25",
+     "currency": "EUR"
+    },
+    "unit": "fop.price.per.kg",
+    "unitName": "PER_1KG"
+   },
+   "available": true,
+   "promotions": [
+    {
+     "promoId": "051e089a-1303-4f28-93ef-ed11b631c4f3",
+     "retailerPromotionId": "OF07304_2611290001",
+     "description": "Abans 1,45€/kg",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "64f1b1bb-8e3f-4aaa-aeab-b0edb2033855"
+   ],
+   "imagePaths": [
+    "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/64f1b1bb-8e3f-4aaa-aeab-b0edb2033855"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "catchweight": {
+    "minQuantity": {
+     "value": "70",
+     "uom": "G"
+    },
+    "typicalQuantity": {
+     "value": "0.125",
+     "uom": "KG"
+    },
+    "maxQuantity": {
+     "value": "180",
+     "uom": "G"
+    }
+   },
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Frescos",
+    "Fruites i verdures",
+    "Verdures i hortalisses",
+    "Pastanagues, porros i raves"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "639e0f8e-9bfd-4762-a05d-77d05dd87779",
+   "retailerProductId": "69834",
+   "type": "REGULAR",
+   "name": "SPONTEX Mopa de microfibra",
+   "brand": "SPONTEX",
+   "price": {
+    "amount": "7.49",
+    "currency": "EUR"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "7.49",
+     "currency": "EUR"
+    },
+    "unit": "fop.price.per.each",
+    "unitName": "EACH"
+   },
+   "available": true,
+   "promotions": [
+    {
+     "promoId": "5687eba3-1319-4fa6-9d7d-986c344afa9e",
+     "retailerPromotionId": "OF69834_2611170001",
+     "description": "Abans 9,99€",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "25a7f718-862b-4004-9356-53ab3f3a2534"
+   ],
+   "imagePaths": [
+    "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/25a7f718-862b-4004-9356-53ab3f3a2534"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Neteja de la llar",
+    "Utensilis de neteja",
+    "Escombrar"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "534842d5-0a85-48b1-a91c-1fe354a097a4",
+   "retailerProductId": "07398",
+   "type": "CATCHWEIGHT",
+   "name": " Taronja 1 u.",
+   "brand": "",
+   "packSizeDescription": "270g - 400g",
+   "price": {
+    "amount": "0.58",
+    "currency": "EUR"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "2.15",
+     "currency": "EUR"
+    },
+    "unit": "fop.price.per.kg",
+    "unitName": "PER_1KG"
+   },
+   "available": true,
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "77fbafe2-5f62-4e73-a401-225c403e450b"
+   ],
+   "imagePaths": [
+    "https://www.compraonline.bonpreuesclat.cat/images-v3/dcbcfd72-cf23-44a2-8e14-8a38edd645a3/77fbafe2-5f62-4e73-a401-225c403e450b"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "catchweight": {
+    "minQuantity": {
+     "value": "270",
+     "uom": "G"
+    },
+    "typicalQuantity": {
+     "value": "0.27",
+     "uom": "KG"
+    },
+    "maxQuantity": {
+     "value": "400",
+     "uom": "G"
+    }
+   },
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Frescos",
+    "Fruites i verdures",
+    "Fruita",
+    "Cítrics"
+   ],
+   "isNew": false
+  }
+ ],
+ "missedPromotions": [],
+ "restrictedGroups": []
+}

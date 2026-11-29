@@ -5,6 +5,7 @@ __pycache__/
 db/preus.db
 db/preus.db-*
 captures/
+entrades/
 logs/
 data/
 .env

@@ -58,6 +58,10 @@ class FetchError(ScraperError):
     """Non-transient HTTP error, or retries exhausted."""
 
 
+class NoInputError(ScraperError):
+    """A manual import found nothing to import (not an error: the user saved nothing)."""
+
+
 @dataclass
 class ScrapedProduct:
     sku: str
@@ -195,10 +199,14 @@ class Scraper(ABC):
     def capture_dir(self) -> Path:
         return self.capture_root / self.code / self.run_date.isoformat()
 
-    def save_capture(self, name: str, content: bytes, ext: str = "html") -> Path:
-        """Store the raw response gzipped: captures/<code>/<YYYY-MM-DD>/<name>.<ext>.gz"""
+    def save_capture(self, name: str, content: bytes, ext: str = "html", day: date | None = None) -> Path:
+        """Store the raw response gzipped: captures/<code>/<YYYY-MM-DD>/<name>.<ext>.gz
+
+        ``day`` defaults to the run date; manual imports pass the day the page was loaded.
+        """
         safe = re.sub(r"[^A-Za-z0-9._-]+", "_", name).strip("_")
-        path = self.capture_dir / f"{safe}.{ext}.gz"
+        folder = self.capture_root / self.code / day.isoformat() if day else self.capture_dir
+        path = folder / f"{safe}.{ext}.gz"
         path.parent.mkdir(parents=True, exist_ok=True)
         with gzip.open(path, "wb") as fh:
             fh.write(content)
