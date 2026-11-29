@@ -51,9 +51,10 @@ Quan canviï l'estat d'una cadena, actualitza alhora la taula de dalt i el seu f
 - **Anàlisi:** `pandas`
 - **Visualització:** `Streamlit` (més endavant)
 - **Execució diària:** `cron` (Linux/macOS) o Programador de tasques (Windows)
+- **Desplegament:** Docker (`Dockerfile` + `docker-compose.yml`) en un servidor Linux, demanat per l'usuari. Les dades (`db/`, `captures/`, `logs/`) es munten des de l'amfitrió a `/data`; rutes configurables amb `COMPARADOR_DB`, `COMPARADOR_CAPTURES` i `COMPARADOR_LOGS`.
 - **Gestió de dependències:** `pyproject.toml` i entorn virtual `.venv`
 
-No introduir Docker, ORMs pesats ni colas de tasques (Celery, Redis) sense que ho demani l'usuari. És un projecte petit.
+No introduir ORMs pesats ni colas de tasques (Celery, Redis) sense que ho demani l'usuari. És un projecte petit.
 
 ## Estructura del projecte
 
@@ -80,7 +81,9 @@ comparador/
 ├── analysis/compare.py  # comparativa, històric, canvis
 ├── tests/fixtures/      # captures reals retallades
 ├── run_daily.py         # orquestrador
-└── run_daily.sh         # embolcall per a cron
+├── run_daily.sh         # embolcall per a cron (màquina de desenvolupament)
+├── Dockerfile, docker-compose.yml, .env.example
+└── run_docker.sh        # embolcall per a cron al servidor; dades a data/ (fora del contenidor)
 ```
 
 ## Esquema de dades
@@ -151,7 +154,8 @@ pytest                                    # tests (sense connexió)
 - [x] Scrapers d'Aldi i Ametller Origen, amb fixtures
 - [x] Emparellament per EAN + cua de revisió manual per similitud de text
 - [x] Orquestrador `run_daily.py` amb registre d'estat per cadena
-- [ ] Programar l'execució diària al crontab
+- [x] Imatge Docker per al servidor Linux, amb les dades en un volum de l'amfitrió
+- [ ] Programar l'execució diària al crontab (servidor: `run_docker.sh`)
 - [ ] Visualització amb Streamlit
 
 ## Preguntes obertes

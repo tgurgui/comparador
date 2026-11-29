@@ -85,6 +85,49 @@ python -m analysis.compare --canvis 7       # canvis de preu dels últims 7 dies
 
 La comparativa fa servir el preu que pot pagar tothom (habitual o oferta). Els preus de targeta de fidelització (per exemple, "PRECIO CLUB" d'Ametller) es guarden a part i no hi entren. Els preus marcats com a sospitosos (canvi de més del 50 % en un dia) tampoc no hi entren.
 
+## Execució amb Docker (servidor Linux)
+
+Per executar el comparador en una altra màquina. El codi va dins la imatge; les dades queden **fora del contenidor**, en una carpeta del servidor (per defecte `./data`):
+
+```
+data/
+├── db/preus.db     # base de dades SQLite
+├── captures/       # captures crues gzip, per supermercat i dia
+└── logs/           # run_daily.log i cron.log
+```
+
+Instal·lació (cal Docker amb el connector `docker compose`):
+
+```bash
+git clone <repositori> comparador && cd comparador
+cp .env.example .env      # ajusta COMPARADOR_DATA i posa-hi el resultat de `id -u` i `id -g`
+docker compose build
+./run_docker.sh --only aldi   # prova
+```
+
+L'usuari que executa `run_docker.sh` ha de poder fer servir Docker (grup `docker`).
+
+Execució diària a les 06:00 (`crontab -e` al servidor):
+
+```
+CRON_TZ=Europe/Madrid
+0 6 * * * /ruta/al/comparador/run_docker.sh
+```
+
+`CRON_TZ` funciona amb `cronie` (Fedora, Arch, RHEL). A Debian/Ubuntu el `cron` no l'entén: posa el servidor en hora de Barcelona (`sudo timedatectl set-timezone Europe/Madrid`) o ajusta l'hora del crontab. Dins el contenidor la zona horària ja és `Europe/Madrid`.
+
+Altres comandes:
+
+```bash
+docker compose run --rm comparador python -m analysis.compare --cerca leche
+docker compose run --rm comparador python -m matching.review      # interactiu
+docker compose run --rm comparador python run_daily.py --reparse 2026-11-29
+```
+
+Actualitzar el codi: `git pull && docker compose build`.
+
+**Còpies de seguretat:** n'hi ha prou de copiar la carpeta de dades. Per copiar la base de dades sense risc mentre una execució escriu, fes servir `sqlite3 data/db/preus.db ".backup preus-$(date +%F).db"`. Les captures només creixen (un directori per dia), així que `rsync` és suficient.
+
 ## Dades
 
 Base de dades SQLite a `db/preus.db` (esquema a [db/schema.sql](db/schema.sql)):
