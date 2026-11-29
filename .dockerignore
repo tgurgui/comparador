@@ -1,0 +1,12 @@
+.git
+.venv
+.pytest_cache
+**/__pycache__
+*.egg-info
+captures
+logs
+data
+db/preus.db
+db/preus.db-*
+tests
+.env

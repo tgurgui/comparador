@@ -1,0 +1,14 @@
+# Usage on the server (see README, "Execució amb Docker"):
+#   docker compose build
+#   ./run_docker.sh                                          # daily run (cron)
+#   docker compose run --rm comparador python -m analysis.compare
+services:
+  comparador:
+    build: .
+    image: comparador:latest
+    # Run as the host user so files in the data folder belong to them (backups, sqlite3).
+    user: "${COMPARADOR_UID:-1000}:${COMPARADOR_GID:-1000}"
+    volumes:
+      - "${COMPARADOR_DATA:-./data}:/data"
+    environment:
+      TZ: Europe/Madrid

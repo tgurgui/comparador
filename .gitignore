@@ -6,3 +6,5 @@ db/preus.db
 db/preus.db-*
 captures/
 logs/
+data/
+.env
