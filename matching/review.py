@@ -57,6 +57,28 @@ def set_status(conn: sqlite3.Connection, queue_id: int, status: str) -> None:
     conn.commit()
 
 
+def decide_pair(conn: sqlite3.Connection, a: int, b: int, same: bool, score: float = 0.0) -> int:
+    """Record a manual decision on a pair (queued or not). Returns the surviving product id.
+
+    ``same`` merges ``b`` into ``a`` (the lower id is kept); otherwise the pair is rejected and
+    never suggested again.
+    """
+    a, b = min(a, b), max(a, b)
+    status = "acceptat" if same else "rebutjat"
+    conn.execute(
+        """
+        INSERT INTO cua_revisio (producte_a, producte_b, puntuacio, estat, creat)
+        VALUES (?, ?, ?, ?, datetime('now', 'localtime'))
+        ON CONFLICT (producte_a, producte_b) DO UPDATE SET estat = excluded.estat
+        """,
+        (a, b, score, status),
+    )
+    conn.commit()
+    if same:
+        merge(conn, a, b)
+    return a
+
+
 def pending(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     return conn.execute(
         "SELECT * FROM cua_revisio WHERE estat = 'pendent' ORDER BY puntuacio DESC"

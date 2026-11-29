@@ -73,7 +73,7 @@ class _Item:
     markets: frozenset[int]
 
 
-def _load(conn: sqlite3.Connection) -> list[_Item]:
+def load_items(conn: sqlite3.Connection) -> list[_Item]:
     rows = conn.execute(
         """
         SELECT p.id, p.nom_canonic, p.marca, p.unitat_base, p.quantitat_base,
@@ -94,7 +94,7 @@ def _load(conn: sqlite3.Connection) -> list[_Item]:
     ]
 
 
-def find_candidates(items: list[_Item]) -> list[tuple[int, int, float]]:
+def find_candidates(items: list[_Item], min_score: float = MIN_SCORE) -> list[tuple[int, int, float]]:
     index: dict[str, list[int]] = defaultdict(list)
     for i, item in enumerate(items):
         for tok in set(item.tokens):
@@ -117,7 +117,7 @@ def find_candidates(items: list[_Item]) -> list[tuple[int, int, float]]:
                 if not compatible_quantity(a.unit, a.qty, b.unit, b.qty):
                     continue
                 s = score(a.tokens, b.tokens)
-                if s >= MIN_SCORE:
+                if s >= min_score:
                     best[key[0]].append((s, key[1]))
     pairs = []
     for a_id, cands in best.items():
@@ -128,7 +128,7 @@ def find_candidates(items: list[_Item]) -> list[tuple[int, int, float]]:
 
 def queue_candidates(conn: sqlite3.Connection) -> int:
     """Add new candidate pairs to ``cua_revisio``. Returns how many were added."""
-    pairs = find_candidates(_load(conn))
+    pairs = find_candidates(load_items(conn))
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     before = conn.total_changes
     conn.executemany(
