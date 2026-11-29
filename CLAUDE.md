@@ -1,0 +1,188 @@
+# CLAUDE.md
+
+Instruccions per a Claude en aquest projecte. Llegeix-les abans de fer canvis.
+
+## Objectiu
+
+Comparador de preus de supermercats d'ús personal. El sistema:
+
+1. Consulta cada dia les webs dels supermercats i extreu productes i preus.
+2. Guarda les captures originals (HTML o JSON crus) amb data i hora.
+3. Emmagatzema les dades normalitzades en una base de dades per analitzar l'evolució dels preus.
+4. Compara els preus entre supermercats, emparellant productes equivalents.
+
+Ús personal, no comercial. No es publica ni es redistribueix cap dada.
+
+## Supermercats
+
+Inspecció feta el 2026-11-29 (robots.txt, condicions d'ús i una pàgina de prova per web). Codi postal de referència: **08800**.
+
+| Codi | Supermercat | Estat |
+|---|---|---|
+| `aldi` | Aldi | **Actiu.** Pàgines de categoria (fulles del sitemap) amb `__NEXT_DATA__`/Algolia: preu i format, sense EAN. Regió península. Condicions: ús privat permès. |
+| `ametller` | Ametller Origen | **Actiu** (decisió de l'usuari, ús personal). Categories de primer nivell en castellà, `?page=N` (48/pàgina), `mobify-data`: preu, preu Club, format i EAN. L'avís legal prohibeix l'"extracció total o parcial" sense autorització però permet còpies privades d'ús personal. |
+| `mercadona` | Mercadona | **No implementable.** SPA: les pàgines `/product` no porten preu i les dades vénen de `/api`, prohibit per robots.txt. |
+| `consum` | Consum | **No implementable.** SPA sense preus a l'HTML, protegida per Incapsula (antibot); robots.txt prohibeix `/api/`. |
+| `bonpreu` | Bon Preu (Bonpreu i Esclat) | **No implementable.** robots.txt prohibeix `/api/`; les pàgines de producte retornen 403 (CloudFront) al User-Agent honest. |
+| `lidl` | Lidl | **Pendent.** La botiga online té preu i EAN al JSON-LD, però és gairebé tota no-alimentació. |
+| `bonarea` | BonÀrea | **Pendent d'inspecció.** Sense robots.txt (404). Botiga ASP.NET amb JavaScript que demana codi postal per veure el catàleg. |
+
+Cada supermercat té el seu propi mòdul de scraper i les seves notes en un fitxer propi. Mai no s'ha de barrejar la lògica d'una cadena amb la d'una altra.
+
+Notes per supermercat (mateixa estructura: estat, fonts, camps útils, condicions d'ús, fora d'abast, preguntes obertes, proves pendents):
+
+- [Aldi](aldi.md): actiu; categories amb `__NEXT_DATA__`, sense EAN.
+- [Ametller Origen](ametller.md): actiu; categories en castellà amb EAN i preu Club; avís legal restrictiu.
+- [Mercadona](mercadona.md): no implementable (SPA, `/api` prohibit).
+- [Consum](consum.md): no implementable (SPA, Incapsula, `/api/` prohibit).
+- [Bon Preu](bonpreu.md): no implementable (`/api/` prohibit, 403 de CloudFront).
+- [Lidl](lidl.md): pendent de decisió (online gairebé només no-alimentació).
+- [BonÀrea](bonarea.md): pendent d'inspecció (codi postal i JavaScript).
+
+Quan canviï l'estat d'una cadena, actualitza alhora la taula de dalt i el seu fitxer de notes.
+
+## Stack
+
+- **Llenguatge:** Python 3.11+
+- **Peticions HTTP:** `httpx`
+- **Parseig HTML:** les dades venen com a JSON incrustat a l'HTML (`__NEXT_DATA__`, `mobify-data`), es llegeixen amb `re` + `json`. Afegir `selectolax` només si cal parsejar HTML de debò.
+- **Navegador automatitzat:** `Playwright`, només quan la pàgina necessita JavaScript i no hi ha endpoint JSON
+- **Base de dades:** SQLite (fitxer local), amb el mòdul `sqlite3`
+- **Anàlisi:** `pandas`
+- **Visualització:** `Streamlit` (més endavant)
+- **Execució diària:** `cron` (Linux/macOS) o Programador de tasques (Windows)
+- **Gestió de dependències:** `pyproject.toml` i entorn virtual `.venv`
+
+No introduir Docker, ORMs pesats ni colas de tasques (Celery, Redis) sense que ho demani l'usuari. És un projecte petit.
+
+## Estructura del projecte
+
+```
+comparador/
+├── CLAUDE.md
+├── README.md
+├── aldi.md, ametller.md, mercadona.md, consum.md, bonpreu.md, lidl.md, bonarea.md   # notes per supermercat
+├── pyproject.toml
+├── scrapers/
+│   ├── base.py          # Fetcher (robots.txt, pauses, reintents, bloquejos), Scraper, captures gzip
+│   ├── units.py         # normalització d'unitats, cèntims, preu unitari
+│   ├── aldi.py          # actiu
+│   ├── ametller.py      # actiu
+│   └── mercadona.py, consum.py, bonpreu.py, lidl.py, bonarea.py   # desactivats, amb el motiu
+├── captures/            # captures/<supermercat>/<AAAA-MM-DD>/<nom>.html.gz (crues, comprimides)
+├── matching/
+│   ├── similarity.py    # candidats sense EAN → cua_revisio
+│   └── review.py        # revisió manual interactiva
+├── db/
+│   ├── schema.sql
+│   ├── store.py         # desament, EAN, anomalies
+│   └── preus.db         # SQLite, no es versiona
+├── analysis/compare.py  # comparativa, històric, canvis
+├── tests/fixtures/      # captures reals retallades
+├── run_daily.py         # orquestrador
+└── run_daily.sh         # embolcall per a cron
+```
+
+## Esquema de dades
+
+Definit a `db/schema.sql`.
+
+- `supermercats(id, codi, nom, codi_postal_ref, botiga_ref)`
+- `productes(id, nom_canonic, marca, ean, categoria, unitat_base, quantitat_base)`
+  - `unitat_base` és `kg` o `l` o `unitat`; `quantitat_base` és el valor normalitzat (per exemple, 500 g = 0,5 kg)
+- `mapping(producte_id, supermercat_id, sku, nom_original, ean_original, verificat, format_original, url)`
+- `preus(producte_id, supermercat_id, data, preu, preu_unitari, tipus_preu, oferta, font_captura, verificat)`
+  - Clau: `(producte_id, supermercat_id, data, tipus_preu)`: un mateix dia hi pot haver preu habitual i preu de fidelització (p. ex. "PRECIO CLUB" d'Ametller).
+  - `tipus_preu`: `habitual`, `oferta`, `fidelitzacio`
+  - `oferta`: text de la promoció (`2x4€`, `PRECIO CLUB`, `vàlid fins …`) o NULL
+  - `preu_unitari`: cèntims per kg, l o unitat, sempre calculat per nosaltres; NULL si el format no s'entén
+  - `verificat = 0`: canvi > 50 % respecte del preu anterior del mateix tipus; queda fora de l'anàlisi
+- `captures(id, supermercat_id, data, ruta, estat_parser, error, n_productes)` (`estat_parser`: `ok`, `buit`, `error`, `index`)
+- `cua_revisio(id, producte_a, producte_b, puntuacio, estat, creat)`: coincidències sense EAN pendents de revisió manual
+- `execucions(id, supermercat_id, inici, fi, estat, n_captures, n_preus, error)`: estat de cada cadena a cada execució (`ok`, `parcial`, `error`, `bloquejat`, `desactivat`)
+
+Les dates són ISO 8601. Els imports són en euros, amb dos decimals. Guarda els preus com a enters en cèntims per evitar errors de coma flotant.
+
+## Regles d'scraping (obligatòries)
+
+- **Respectar `robots.txt` i les condicions d'ús** de cada web. Si prohibeixen l'accés automatitzat, no s'implementa el scraper; es documenta a la taula d'estat i es busca una alternativa.
+- **Freqüència baixa:** una execució diària per supermercat. Pausa mínima de 2 segons entre peticions del mateix domini. Màxim 3 reintents amb backoff exponencial.
+- **User-Agent honest:** identifica el projecte, per exemple `comparador-personal/0.1 (ús personal)`. No falsificar un navegador.
+- **Mai evadir proteccions antibot:** no resoldre captchas, no rotar IPs per esquivar bloquejos, no falsificar petjades de navegador ni fer servir proxies per saltar restriccions. Si una web bloqueja l'accés, el scraper s'atura i registra l'error. No s'insisteix.
+- **Guardar sempre la captura crua** abans de parsejar. Així es pot re-parsejar sense tornar a visitar la web.
+- **No tractar dades personals.** No s'ha de guardar cap compte, cookie, token o dada d'usuari. No es fan servir sessions de compte.
+- **No automatitzar l'app de Lidl Plus ni cap compte d'usuari.**
+- **Preferir endpoints JSON** que la pròpia web fa servir, si existeixen, abans que Playwright.
+
+## Regles de desenvolupament
+
+- Cada scraper ha de tenir fixtures de test a `tests/fixtures/` amb captures reals retallades. Els tests han de passar sense connexió a Internet.
+- Els scrapers han de ser tolerants a fallades: un error en una cadena no atura les altres. `run_daily.py` registra l'estat de cada una.
+- Els valors anòmals (per exemple, un canvi de preu superior al 50 % en un dia) es marquen com a sospitosos (`verificat = false`) i no entren a l'anàlisi automàticament.
+- L'emparellament de productes prioritza l'EAN. Per als casos sense EAN, les coincidències dubtoses van a una cua de revisió manual; mai no es confirmen automàticament.
+- Les unitats s'han de normalitzar abans de calcular el preu unitari (ml → l, g → kg).
+- Escriu codi en anglès (noms de variables, funcions i comentaris), però les interfícies i missatges visibles per a l'usuari poden ser en català.
+- Commits petits i descriptius.
+
+## Comandes
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+python run_daily.py                       # execució completa
+python run_daily.py --only aldi           # només un supermercat
+python run_daily.py --reparse 2026-11-29  # re-parseja captures desades, sense xarxa
+python -m matching.review                 # revisa coincidències sense EAN
+python -m analysis.compare                # productes a 2+ supermercats, el més barat
+python -m analysis.compare --cerca leche  # filtra per nom (--tots inclou productes d'una sola cadena)
+python -m analysis.compare --historic 123 # evolució d'un producte
+python -m analysis.compare --canvis 7     # canvis de preu dels últims 7 dies
+pytest                                    # tests (sense connexió)
+```
+
+## Estat actual
+
+- [x] Inspecció inicial de les webs de Bon Preu i BonÀrea (només pàgines d'inici)
+- [x] Inspecció de `compraonline.bonpreuesclat.cat`: `/api/` prohibit i 403 → no implementable
+- [ ] Inspecció detallada de `bonarea-online.com` (catàleg amb codi postal)
+- [x] Inspecció de Mercadona, Consum, Ametller Origen, Lidl i Aldi (2026-11-29)
+- [x] Esquema de base de dades (`db/schema.sql`)
+- [x] Classe base de scraper
+- [x] Scrapers d'Aldi i Ametller Origen, amb fixtures
+- [x] Emparellament per EAN + cua de revisió manual per similitud de text
+- [x] Orquestrador `run_daily.py` amb registre d'estat per cadena
+- [ ] Programar l'execució diària al crontab
+- [ ] Visualització amb Streamlit
+
+## Preguntes obertes
+
+- BonÀrea: es pot veure el catàleg amb el codi postal 08800 sense compte i sense JavaScript?
+- Lidl: val la pena un scraper per a una botiga online gairebé sense alimentació?
+- Ametller: demanar autorització per escrit (l'avís legal prohibeix l'extracció sense permís).
+- Aldi no publica EAN: l'emparellament amb altres cadenes depèn sempre de la revisió manual.
+
+## Decisions preses (2026-11-29)
+
+- Catàleg complet, no una llista de la compra.
+- Codi postal de referència: 08800.
+- Cookies anònimes de sessió permeses **només en memòria** durant l'execució (mai a disc, mai login).
+- Ametller s'activa per a ús personal tot i l'avís legal (decisió de l'usuari).
+- Ametller es descarrega en castellà perquè els noms es puguin comparar amb les altres cadenes.
+- Les captures es desen comprimides amb gzip (≈ 5–10 vegades menys espai); continuen sent crues.
+
+## Execució programada
+
+- **Hora:** cada dia a les **06:00** (hora local de Barcelona).
+- **Cron:** `0 6 * * *` (cal definir-lo amb `CRON_TZ=Europe/Madrid` si el servidor no està en hora local).
+- **Comanda:** `0 6 * * * /Users/tonigurgui/Documents/DevLibs/comparador/run_daily.sh` (escriu a `logs/cron.log`).
+- Cada execució ha de crear les captures del dia i registrar-ne l'estat a la taula `captures`.
+
+## Referències
+
+- Bon Preu: [Document de descobriment de l'API de Bonpreu (pmontp19/bonpreu-cli)](https://github.com/pmontp19/bonpreu-cli/blob/main/docs/bonpreu-api-discovery.md). **Pendent de revisar.** Abans d'usar-ne qualsevol endpoint, cal comprovar que no contradigui les regles d'scraping d'aquest fitxer: en particular, si l'API és privada o no documentada, si requereix autenticació o cookies de sessió, i si les condicions d'ús de Bon Preu ho permeten. Si l'accés depèn d'un compte d'usuari, no s'implementa.
+
+## Com treballar amb Claude en aquest projecte
+
+- Abans de tocar un scraper, llegeix la seva fixture, el seu fitxer de notes (`<codi>.md`) i el seu estat a la taula de supermercats.
+- Si una web canvia o bloqueja l'accés, no intentis solucionar-ho esquivant les proteccions: explica l'error i proposa una alternativa.
+- Actualitza la secció **Estat actual** quan es completi una tasca.
