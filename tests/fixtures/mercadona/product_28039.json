@@ -1,0 +1,108 @@
+{
+ "id": "28039",
+ "ean": "8413334015015",
+ "slug": "agua-mineral-grande-font-agudes-mineralizacion-debil-garrafa",
+ "brand": "Font Agudes",
+ "limit": 999,
+ "badges": {
+  "is_water": true,
+  "requires_age_check": false
+ },
+ "origin": null,
+ "photos": [
+  {
+   "zoom": "https://prod-mercadona.imgix.net/images/8c20087ca03fb0bb9f650477bf9cd281.jpg?fit=crop&h=3600&w=3600",
+   "regular": "https://prod-mercadona.imgix.net/images/8c20087ca03fb0bb9f650477bf9cd281.jpg?fit=crop&h=600&w=600",
+   "thumbnail": "https://prod-mercadona.imgix.net/images/8c20087ca03fb0bb9f650477bf9cd281.jpg?fit=crop&h=300&w=300",
+   "perspective": 2
+  }
+ ],
+ "status": null,
+ "details": {
+  "brand": "Font Agudes",
+  "origin": null,
+  "suppliers": [
+   {
+    "name": "Font Agudes, S.A."
+   }
+  ],
+  "legal_name": "Agua Mineral Natural",
+  "description": "Agua mineral grande Font Agudes mineralización débil",
+  "counter_info": null,
+  "danger_mentions": "",
+  "alcohol_by_volume": null,
+  "mandatory_mentions": "",
+  "production_variant": "",
+  "usage_instructions": "",
+  "storage_instructions": "Conservar en lugar limpio fresco y seco. Proteger de la luz y de olores agresivos.",
+  "is_prepared_by_mercadona": false
+ },
+ "is_bulk": false,
+ "packaging": "Garrafa",
+ "published": true,
+ "share_url": "https://tienda.mercadona.es/product/28039/agua-mineral-grande-font-agudes-mineralizacion-debil-garrafa",
+ "thumbnail": "https://prod-mercadona.imgix.net/images/8c20087ca03fb0bb9f650477bf9cd281.jpg?fit=crop&h=300&w=300",
+ "categories": [
+  {
+   "id": 18,
+   "name": "Agua y refrescos",
+   "level": 0,
+   "order": 8,
+   "categories": [
+    {
+     "id": 156,
+     "name": "Agua",
+     "level": 1,
+     "order": 8,
+     "categories": [
+      {
+       "id": 525,
+       "name": "Agua sin gas",
+       "level": 2,
+       "order": 8
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extra_info": [
+  ""
+ ],
+ "display_name": "Agua mineral grande Font Agudes",
+ "main_feature": "",
+ "unavailable_from": null,
+ "is_variable_weight": false,
+ "price_instructions": {
+  "iva": null,
+  "is_new": false,
+  "is_pack": false,
+  "pack_size": null,
+  "unit_name": null,
+  "unit_size": 8.0,
+  "bulk_price": "0.12",
+  "unit_price": "0.95",
+  "approx_size": false,
+  "size_format": "l",
+  "total_units": null,
+  "unit_selector": true,
+  "bunch_selector": false,
+  "drained_weight": null,
+  "selling_method": 0,
+  "tax_percentage": "10.000",
+  "price_decreased": false,
+  "reference_price": "0.119",
+  "min_bunch_amount": 1.0,
+  "reference_format": "L",
+  "previous_unit_price": null,
+  "increment_bunch_amount": 1.0
+ },
+ "unavailable_weekdays": [],
+ "nutrition_information": {
+  "allergens": null,
+  "ingredients": "Residuo seco a 180ºC: 316mg/l; Bicarbonatos:263 mg/l; Sulfatos:35,7mg/l; Cloruros:16,4 mg/l; Nitratos: 5,7mg/l; Calcio: 57,9mg/l;  Magnesio: 17,4mg/l; Sodio: 29,4mg/l ; Sílice: 15,1mg/l; Potasio: 2,6 mg/l"
+ },
+ "product_information": null,
+ "is_new_arrival": false,
+ "color_variants": null
+}

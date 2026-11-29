@@ -21,7 +21,7 @@ Inspecció feta el 2026-11-29 (robots.txt, condicions d'ús i una pàgina de pro
 |---|---|---|
 | `aldi` | Aldi | **Actiu.** Pàgines de categoria (fulles del sitemap) amb `__NEXT_DATA__`/Algolia: preu i format, sense EAN. Regió península. Condicions: ús privat permès. |
 | `ametller` | Ametller Origen | **Actiu** (decisió de l'usuari, ús personal). Categories de primer nivell en castellà, `?page=N` (48/pàgina), `mobify-data`: preu, preu Club, format i EAN. L'avís legal prohibeix l'"extracció total o parcial" sense autorització però permet còpies privades d'ús personal. |
-| `mercadona` | Mercadona | **No implementable.** SPA: les pàgines `/product` no porten preu i les dades vénen de `/api`, prohibit per robots.txt. |
+| `mercadona` | Mercadona | **Importació manual** (HAR desat per l'usuari, `importers/mercadona.py`). Scraper no implementable: SPA, les pàgines `/product` no porten preu i les dades vénen de `/api`, prohibit per robots.txt. |
 | `consum` | Consum | **No implementable.** SPA sense preus a l'HTML, protegida per Incapsula (antibot); robots.txt prohibeix `/api/`. |
 | `bonpreu` | Bon Preu (Bonpreu i Esclat) | **No implementable.** robots.txt prohibeix `/api/`; les pàgines de producte retornen 403 (CloudFront) al User-Agent honest. |
 | `lidl` | Lidl | **Pendent.** La botiga online té preu i EAN al JSON-LD, però és gairebé tota no-alimentació. |
@@ -33,7 +33,7 @@ Notes per supermercat (mateixa estructura: estat, fonts, camps útils, condicion
 
 - [Aldi](aldi.md): actiu; categories amb `__NEXT_DATA__`, sense EAN.
 - [Ametller Origen](ametller.md): actiu; categories en castellà amb EAN i preu Club; avís legal restrictiu.
-- [Mercadona](mercadona.md): no implementable (SPA, `/api` prohibit).
+- [Mercadona](mercadona.md): importació manual de HAR; scraper no implementable (SPA, `/api` prohibit).
 - [Consum](consum.md): no implementable (SPA, Incapsula, `/api/` prohibit).
 - [Bon Preu](bonpreu.md): no implementable (`/api/` prohibit, 403 de CloudFront).
 - [Lidl](lidl.md): pendent de decisió (online gairebé només no-alimentació).
@@ -51,7 +51,7 @@ Quan canviï l'estat d'una cadena, actualitza alhora la taula de dalt i el seu f
 - **Anàlisi:** `pandas`
 - **Visualització:** `Streamlit` (més endavant)
 - **Execució diària:** `cron` (Linux/macOS) o Programador de tasques (Windows)
-- **Desplegament:** Docker (`Dockerfile` + `docker-compose.yml`) en un servidor Linux, demanat per l'usuari. Les dades (`db/`, `captures/`, `logs/`) es munten des de l'amfitrió a `/data`; rutes configurables amb `COMPARADOR_DB`, `COMPARADOR_CAPTURES` i `COMPARADOR_LOGS`.
+- **Desplegament:** Docker (`Dockerfile` + `docker-compose.yml`) en un servidor Linux, demanat per l'usuari. Les dades (`db/`, `captures/`, `logs/`, `entrades/`) es munten des de l'amfitrió a `/data`; rutes configurables amb `COMPARADOR_DB`, `COMPARADOR_CAPTURES`, `COMPARADOR_LOGS` i `COMPARADOR_ENTRADES`.
 - **Gestió de dependències:** `pyproject.toml` i entorn virtual `.venv`
 
 No introduir ORMs pesats ni colas de tasques (Celery, Redis) sense que ho demani l'usuari. És un projecte petit.
@@ -69,7 +69,12 @@ comparador/
 │   ├── units.py         # normalització d'unitats, cèntims, preu unitari
 │   ├── aldi.py          # actiu
 │   ├── ametller.py      # actiu
-│   └── mercadona.py, consum.py, bonpreu.py, lidl.py, bonarea.py   # desactivats, amb el motiu
+│   ├── mercadona.py     # només documenta per què no hi ha scraper
+│   └── consum.py, bonpreu.py, lidl.py, bonarea.py   # desactivats, amb el motiu
+├── importers/
+│   ├── base.py          # ManualImporter: llegeix HAR de entrades/<codi>/, filtra, esborra el HAR
+│   └── mercadona.py     # /api/categories i /api/products desats per l'usuari
+├── entrades/            # bústia de les importacions manuals, no es versiona
 ├── captures/            # captures/<supermercat>/<AAAA-MM-DD>/<nom>.html.gz (crues, comprimides)
 ├── matching/
 │   ├── similarity.py    # candidats sense EAN → cua_revisio
@@ -102,7 +107,7 @@ Definit a `db/schema.sql`.
   - `verificat = 0`: canvi > 50 % respecte del preu anterior del mateix tipus; queda fora de l'anàlisi
 - `captures(id, supermercat_id, data, ruta, estat_parser, error, n_productes)` (`estat_parser`: `ok`, `buit`, `error`, `index`)
 - `cua_revisio(id, producte_a, producte_b, puntuacio, estat, creat)`: coincidències sense EAN pendents de revisió manual
-- `execucions(id, supermercat_id, inici, fi, estat, n_captures, n_preus, error)`: estat de cada cadena a cada execució (`ok`, `parcial`, `error`, `bloquejat`, `desactivat`)
+- `execucions(id, supermercat_id, inici, fi, estat, n_captures, n_preus, error)`: estat de cada cadena a cada execució (`ok`, `parcial`, `error`, `bloquejat`, `desactivat`, `sense_entrades`)
 
 Les dates són ISO 8601. Els imports són en euros, amb dos decimals. Guarda els preus com a enters en cèntims per evitar errors de coma flotant.
 
@@ -116,6 +121,16 @@ Les dates són ISO 8601. Els imports són en euros, amb dos decimals. Guarda els
 - **No tractar dades personals.** No s'ha de guardar cap compte, cookie, token o dada d'usuari. No es fan servir sessions de compte.
 - **No automatitzar l'app de Lidl Plus ni cap compte d'usuari.**
 - **Preferir endpoints JSON** que la pròpia web fa servir, si existeixen, abans que Playwright.
+
+## Importacions manuals (obligatòries)
+
+Per a les cadenes que no es poden descarregar automàticament, l'usuari pot navegar per la web amb el seu navegador i desar-ne un HAR a `entrades/<codi>/`. El mòdul `importers/<codi>.py` el llegeix.
+
+- El programa **no fa cap petició** a la web d'aquestes cadenes, ni automatitza el navegador de l'usuari (cap Playwright, cap extensió que navegui sola).
+- Només es desen els **cossos de resposta** d'una llista tancada d'URL de producte, sense modificar, com a captures normals. Mai capçaleres, cookies, tokens ni respostes de compte o cistella.
+- El HAR s'esborra després d'importar-lo. Si no es pot llegir, es deixa i l'execució queda `parcial`.
+- Els preus es daten pel moment en què l'usuari va carregar la pàgina (`startedDateTime`), no pel dia de l'execució.
+- Aquestes cadenes tindran dies sense dades: l'anàlisi ha d'acceptar els forats. El control d'anomalies compara amb l'últim preu verificat, sigui del dia que sigui.
 
 ## Regles de desenvolupament
 
@@ -135,6 +150,7 @@ pip install -e ".[dev]"
 python run_daily.py                       # execució completa
 python run_daily.py --only aldi           # només un supermercat
 python run_daily.py --reparse 2026-11-29  # re-parseja captures desades, sense xarxa
+python run_daily.py --only mercadona      # importa els HAR de entrades/mercadona/
 python -m matching.review                 # revisa coincidències sense EAN
 python -m analysis.compare                # productes a 2+ supermercats, el més barat
 python -m analysis.compare --cerca leche  # filtra per nom (--tots inclou productes d'una sola cadena)
@@ -155,6 +171,7 @@ pytest                                    # tests (sense connexió)
 - [x] Emparellament per EAN + cua de revisió manual per similitud de text
 - [x] Orquestrador `run_daily.py` amb registre d'estat per cadena
 - [x] Imatge Docker per al servidor Linux, amb les dades en un volum de l'amfitrió
+- [x] Importació manual de Mercadona (HAR), validada amb un HAR real i fixtures reals retallades
 - [ ] Programar l'execució diària al crontab (servidor: `run_docker.sh`)
 - [ ] Visualització amb Streamlit
 
@@ -173,6 +190,7 @@ pytest                                    # tests (sense connexió)
 - Ametller s'activa per a ús personal tot i l'avís legal (decisió de l'usuari).
 - Ametller es descarrega en castellà perquè els noms es puguin comparar amb les altres cadenes.
 - Les captures es desen comprimides amb gzip (≈ 5–10 vegades menys espai); continuen sent crues.
+- Mercadona entra per importació manual: l'usuari desa un HAR de la seva navegació i el programa només en llegeix les respostes de producte.
 
 ## Execució programada
 

@@ -10,7 +10,7 @@ Les regles del projecte (robots.txt, pauses, User-Agent honest, cap evasió de p
 |---|---|---|
 | Aldi | ✅ Actiu | [aldi.md](aldi.md) |
 | Ametller Origen | ✅ Actiu | [ametller.md](ametller.md) |
-| Mercadona | ⛔ No implementable: robots.txt prohibeix `/api` | [mercadona.md](mercadona.md) |
+| Mercadona | ✋ Importació manual (HAR desat per l'usuari); scraper no implementable | [mercadona.md](mercadona.md) |
 | Consum | ⛔ No implementable: antibot Incapsula i `/api/` prohibit | [consum.md](consum.md) |
 | Bon Preu | ⛔ No implementable: `/api/` prohibit i error 403 | [bonpreu.md](bonpreu.md) |
 | Lidl | ⏸️ Pendent: la botiga online és gairebé tota no-alimentació | [lidl.md](lidl.md) |
@@ -48,6 +48,19 @@ Cada execució:
 6. Registra l'estat de cada supermercat a la taula `execucions` i a `logs/run_daily.log`.
 
 Si una web bloqueja l'accés (403, 429 o pàgina antibot), el scraper d'aquella cadena s'atura sense reintentar i les altres continuen.
+
+### Importació manual (Mercadona)
+
+Mercadona no es pot descarregar automàticament (vegeu [mercadona.md](mercadona.md)). En lloc d'això, navegues tu per la botiga amb el teu navegador i el programa llegeix el que has desat. No fa cap petició a la web.
+
+1. Obre `https://tienda.mercadona.es` i, si te'l demana, entra el codi postal **08800**.
+2. Obre les eines de desenvolupador (F12 o ⌥⌘I) → pestanya **Network** (Xarxa). Escriu `api` al filtre.
+3. Navega per les categories que vulguis. Cada categoria carrega els preus de totes les seves subcategories. Si obres la fitxa d'un producte, se n'obté també l'EAN.
+4. Desa el HAR: a Chrome, botó de fletxa avall ("Export HAR"); a Firefox, clic dret → "Desa-ho tot com a HAR".
+5. Deixa el fitxer `.har` a `entrades/mercadona/` (al servidor, `data/entrades/mercadona/`).
+6. `python run_daily.py --only mercadona`, o espera l'execució diària.
+
+Del HAR només es guarden les respostes de `/api/categories/<id>/` i `/api/products/<id>/`, sense capçaleres ni cookies, com a captures normals. Després **el fitxer HAR s'esborra**, perquè conté dades de sessió. Els preus queden datats el dia en què vas obrir les pàgines. Si la bústia és buida, l'execució es registra com a `sense_entrades`, que no és cap error.
 
 ### Programar-la cada dia a les 06:00
 
@@ -93,6 +106,7 @@ Per executar el comparador en una altra màquina. El codi va dins la imatge; les
 data/
 ├── db/preus.db     # base de dades SQLite
 ├── captures/       # captures crues gzip, per supermercat i dia
+├── entrades/       # bústia de les importacions manuals (HAR de Mercadona)
 └── logs/           # run_daily.log i cron.log
 ```
 
@@ -148,11 +162,13 @@ Els imports es guarden en cèntims (enters). El preu unitari el calculem sempre 
 
 ```
 scrapers/      un mòdul per supermercat + base.py (descàrrega) i units.py (unitats)
+importers/     importacions manuals (fitxers desats per l'usuari), sense xarxa
 matching/      emparellament per similitud i revisió manual
 db/            esquema i desament
 analysis/      consultes amb pandas
 tests/         tests sense connexió, amb fixtures de captures reals retallades
 captures/      captures crues (no es versionen)
+entrades/      bústia de les importacions manuals (no es versiona)
 logs/          registres (no es versionen)
 ```
 
