@@ -161,8 +161,8 @@ class MercadonaImporter(ManualImporter):
     postal_code_ref = "08800"
     store_ref = "botiga online (importació manual, HAR)"
 
-    def capture_name(self, url: str) -> str | None:
-        return capture_name(url)
+    def capture_name(self, entry: dict) -> str | None:
+        return capture_name((entry.get("request") or {}).get("url") or "")
 
     def parse(self, content: str) -> list[ScrapedProduct]:
         return parse_response(json.loads(content))

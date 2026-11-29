@@ -5,10 +5,11 @@ the user browses the shop normally and exports a HAR file from the browser's
 developer tools (Network → Export HAR) into ``entrades/<code>/``.
 
 The importer makes no network requests. From each HAR it keeps only the response
-bodies of an allow-list of URLs (product data), saved unchanged as ordinary
-gzipped captures. Everything else in the HAR — request/response headers, cookies,
-tokens, other URLs — is discarded, and the HAR file is deleted once its captures
-are written, so no session data stays on disk.
+bodies of an allow-list of URLs (product data), saved as ordinary gzipped
+captures — unchanged, except for per-user fields a chain's ``sanitize`` removes.
+Everything else in the HAR — request/response headers, cookies, tokens, other
+URLs — is discarded, and the HAR file is deleted once its captures are written,
+so no session data stays on disk.
 """
 
 from __future__ import annotations
@@ -74,8 +75,15 @@ class ManualImporter(Scraper):
         return self.inbox_root / self.code
 
     @abstractmethod
-    def capture_name(self, url: str) -> str | None:
-        """Capture name for an allow-listed URL, or None to discard the response."""
+    def capture_name(self, entry: dict) -> str | None:
+        """Capture name for an allow-listed HAR entry, or None to discard the response.
+
+        ``entry["request"]`` has the ``url``, the ``method`` and, for PUT/POST, ``postData``.
+        """
+
+    def sanitize(self, body: bytes) -> bytes:
+        """Remove per-user fields (basket, purchase history…) before saving. Default: none."""
+        return body
 
     def collect(self) -> Iterator[Path]:
         hars = sorted(self.inbox.glob("*.har")) if self.inbox.is_dir() else []
@@ -91,13 +99,13 @@ class ManualImporter(Scraper):
             # Same URL seen several times: keep the latest response.
             selected: dict[tuple[date, str], tuple[datetime, bytes]] = {}
             for entry in entries:
-                url = (entry.get("request") or {}).get("url") or ""
-                name = self.capture_name(url)
+                name = self.capture_name(entry)
                 if name is None or (entry.get("response") or {}).get("status") != 200:
                     continue
                 body = response_body(entry)
                 if not body:
                     continue
+                body = self.sanitize(body)
                 when = entry_time(entry)
                 key = (when.date(), name)
                 if key not in selected or when >= selected[key][0]:
