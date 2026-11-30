@@ -105,6 +105,7 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH, user: str | None = None, p
             probable=probable,
             comparables=min_markets == 2,
             selected=selected,
+            selected_names=[m["nom"] for mid, m in cat.markets.items() if mid in selected],
             sort=sort,
         )
 

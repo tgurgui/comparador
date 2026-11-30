@@ -48,6 +48,9 @@ def test_pages_render(client, db):
     for url in ["/", "/?q=leche&comparables=1", "/revisio", f"/producte/{a}", "/?llindar=0.9"]:
         assert client.get(url).status_code == 200, url
     assert client.get("/producte/999999").status_code == 404
+    aldi = db.execute("SELECT id FROM supermercats WHERE codi = 'aldi'").fetchone()[0]
+    r = client.get(f"/?super={aldi}&llindar=0.4")
+    assert r.status_code == 200 and "presents a Aldi" in r.get_data(as_text=True)
 
 
 def test_threshold_is_remembered_in_a_cookie(client):
