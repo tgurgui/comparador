@@ -3,7 +3,9 @@ from datetime import date
 from analysis.compare import comparison
 from db.store import ensure_supermarket, store_products
 from matching.review import merge
-from matching.similarity import compatible_quantity, normalize, product_tokens, queue_candidates, score
+from matching.similarity import (
+    _Item, compatible_quantity, find_candidates, normalize, product_tokens, queue_candidates, score,
+)
 from scrapers.aldi import AldiScraper
 from scrapers.ametller import AmetllerScraper
 from scrapers.base import ScrapedProduct
@@ -13,8 +15,23 @@ DAY = date(2026, 11, 29)
 
 
 def test_normalize_strips_accents_quantities_and_stopwords():
-    assert normalize("Leche fresca entera A2 Llet Llet 1,5L") == ["leche", "fresca", "entera", "a2", "llet", "llet"]
-    assert normalize("Bebida de almendras MYVAY®") == ["bebida", "almendras", "myvay"]
+    assert normalize("Leche fresca entera A2 1,5L") == ["leche", "fresca", "entera", "a2"]
+    # Plurals are stemmed on both sides.
+    assert normalize("Bebida de almendras MYVAY®") == ["bebida", "almendra", "myvay"]
+
+
+def test_catalan_names_meet_spanish_names():
+    assert normalize("Oli d'oliva verge extra") == normalize("Aceite de oliva virgen extra")
+    assert normalize("Llet sencera") == normalize("Leche entera")
+    assert normalize("Galetes maria") == normalize("Galletas María")
+    assert normalize("Vi negre DO Rioja") == normalize("Vino tinto DO Rioja")
+    assert normalize("Refresc de cola en llauna Km0") == normalize("Refresco de cola lata")
+
+
+def test_private_labels_are_ignored():
+    # Mercadona's data has no brand field, so its own labels are removed from the name.
+    assert normalize("Pan de molde integral Hacendado") == ["pan", "molde", "integral"]
+    assert normalize("Gel de ducha Bosque Verde") == normalize("Gel de ducha")
 
 
 def test_score_orders_similarity():
@@ -72,3 +89,16 @@ def test_accepting_a_match_merges_products(db):
     assert table.iloc[0]["ametller"] == 1.29
     # The EAN moved to the kept product.
     assert db.execute("SELECT ean FROM productes WHERE id = ?", (row["producte_a"],)).fetchone()[0] == "8436554500000"
+
+
+def test_candidate_limit_is_per_other_chain():
+    tokens = normalize("Leche entera")
+    a = _Item(1, tokens, "l", 1.0, frozenset({1}))
+    # Four near-identical products at chain 2 and a weaker one at chain 3.
+    others = [_Item(10 + i, tokens, "l", 1.0, frozenset({2})) for i in range(4)]
+    weaker = _Item(20, normalize("Leche entera fresca"), "l", 1.0, frozenset({3}))
+    pairs = find_candidates([a, *others, weaker], 0.5, max_per_product=3)
+    partners = {b for x, b, _ in pairs if x == 1}
+    # Chain 3 is not crowded out by chain 2. (All four of chain 2 stay: for each of them,
+    # product 1 is the best partner at chain 1.)
+    assert 20 in partners
