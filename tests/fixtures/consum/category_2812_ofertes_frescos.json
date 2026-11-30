@@ -1,0 +1,828 @@
+{
+ "totalCount": 1254,
+ "totalRecipeCount": 0,
+ "hasMore": true,
+ "filters": [],
+ "products": [
+  {
+   "id": 5228,
+   "productType": 3,
+   "code": "1934884",
+   "ean": "8426279012285",
+   "type": "product",
+   "productData": {
+    "name": "Poma Royal Gala",
+    "brand": {
+     "id": "",
+     "name": ""
+    },
+    "url": "https://tienda.consum.es/vl/p/poma-royal-gala/1934884",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/1934884.jpg?t=20260901080637",
+    "description": "Poma Royal Gala",
+    "seo": "poma-royal-gala",
+    "seoTitle": "",
+    "seoDescription": "poma-royal-gala",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "hidden.midiadia",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "Peça preu aprox.",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/1934884_001.jpg?t=20211030040002",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 0.54,
+       "centUnitAmount": 2.25
+      }
+     },
+     {
+      "id": "OFFER_PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 0.48,
+       "centUnitAmount": 1.99
+      }
+     }
+    ],
+    "taxPercentage": 4.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "1 Kg",
+    "minimumUnit": 1.0,
+    "maximumUnit": 49.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 2182,
+     "name": "Poma, pera i raïm",
+     "type": 0
+    },
+    {
+     "id": 999992812,
+     "name": "Ofertes en frescos",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13833555,
+     "from": "2026-11-23T23:00:00.000Z",
+     "to": "2026-11-30T22:59:00.000Z",
+     "minDescription": "Ara mé",
+     "shortDescription": "Ara més barat",
+     "longDescription": "Ara més barat",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/vl/oferta-inmediato.png",
+     "promotionId": 463166761,
+     "promotionType": 1,
+     "inmediate": true,
+     "applicationTargetType": 1,
+     "applicationActionType": 2,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 0.48,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  },
+  {
+   "id": 13366,
+   "productType": 2,
+   "code": "7110976",
+   "ean": "8411814224032",
+   "type": "product",
+   "productData": {
+    "name": "Salami Extra",
+    "brand": {
+     "id": "ARGAL",
+     "name": "ARGAL",
+     "url": "argal",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/vl/p/salami-extra/7110976",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7110976.jpg?t=20260901080640",
+    "description": "Salami Extra",
+    "seo": "salami-extra",
+    "seoTitle": "",
+    "seoDescription": "salami-extra",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "filter.id.weight",
+      "languages": [
+       {
+        "values": [
+         "true"
+        ]
+       }
+      ],
+      "detailProductImageTopRight": {
+       "image": "https://cdn-consum.aktiosdigitalservices.com/assets/product/vl/icon-weight.png",
+       "name": "Al pes",
+       "tooltip": "Venda de productes a pes. El preu que es mostra és aproximat i pot variar en funció del tamany de les peces i del pes final de les mateixes.",
+       "remarks": "",
+       "showValue": false,
+       "colorBackground": "#707070"
+      },
+      "widgetProductBottomRight": {
+       "image": "https://cdn-consum.aktiosdigitalservices.com/assets/product/vl/icon-weight.png",
+       "name": "Al pes",
+       "tooltip": "Venda de productes a pes. El preu que es mostra és aproximat i pot variar en funció del tamany de les peces i del pes final de les mateixes.",
+       "remarks": "",
+       "showValue": false,
+       "colorBackground": "#707070"
+      }
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7110976_001.jpg?t=20240720170002",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 12.5,
+       "centUnitAmount": 12.5
+      }
+     },
+     {
+      "id": "OFFER_PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 11.25,
+       "centUnitAmount": 11.25
+      }
+     }
+    ],
+    "taxPercentage": 10.0,
+    "priceUnitType": "kg",
+    "unitPriceUnitType": "1 Kg",
+    "minimumUnit": 0.1,
+    "maximumUnit": 10.0,
+    "intervalUnit": 0.05
+   },
+   "purchaseData": {
+    "allowComments": true
+   },
+   "categories": [
+    {
+     "id": 4082,
+     "name": "Salsitxó i salami",
+     "type": 0
+    },
+    {
+     "id": 999992812,
+     "name": "Ofertes en frescos",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13823961,
+     "from": "2026-11-23T23:00:00.000Z",
+     "to": "2026-11-30T22:59:00.000Z",
+     "minDescription": "Ara mé",
+     "shortDescription": "Ara més barat",
+     "longDescription": "Ara més barat",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/vl/oferta-inmediato.png",
+     "promotionId": 461707571,
+     "promotionType": 1,
+     "inmediate": true,
+     "applicationTargetType": 1,
+     "applicationActionType": 2,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 11.25,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  },
+  {
+   "id": 9367,
+   "productType": 1,
+   "code": "7218167",
+   "ean": "8412276548971",
+   "type": "product",
+   "productData": {
+    "name": "Tomaca  Cherry",
+    "brand": {
+     "id": "",
+     "name": ""
+    },
+    "url": "https://tienda.consum.es/vl/p/tomaca-cherry/7218167",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7218167.jpg?t=20260812080234",
+    "description": "Tomaca  Cherry 500 Gr",
+    "seo": "tomaca-cherry",
+    "seoTitle": "",
+    "seoDescription": "tomaca-cherry",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "hidden.midiadia",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7218167_001.jpg?t=20250701091502",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 2.2,
+       "centUnitAmount": 4.4
+      }
+     }
+    ],
+    "taxPercentage": 4.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "1 Kg",
+    "minimumUnit": 1.0,
+    "maximumUnit": 49.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 5228,
+     "name": "Tomaques",
+     "type": 0
+    },
+    {
+     "id": 999992812,
+     "name": "Ofertes en frescos",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13720759,
+     "from": "2026-11-18T23:00:00.000Z",
+     "to": "2026-12-16T22:59:00.000Z",
+     "minDescription": "Acumul",
+     "shortDescription": "Acumules en el teu xec regal",
+     "longDescription": "Acumules en el teu xec regal",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/vl/oferta-diferido.png",
+     "promotionId": 454448853,
+     "promotionType": 2,
+     "inmediate": false,
+     "applicationTargetType": 1,
+     "applicationActionType": 1,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 0.25,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  },
+  {
+   "id": 5386,
+   "productType": 1,
+   "code": "7002132",
+   "ean": "8420962003871",
+   "type": "product",
+   "productData": {
+    "name": "Pamplonès i llonganissa Extra Paquet de 2 Unitats",
+    "brand": {
+     "id": "GOIKOA",
+     "name": "GOIKOA",
+     "url": "goikoa",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/vl/p/pamplones-i-llonganissa-extra-paquet-de-2-unitats/7002132",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7002132.jpg?t=20260812080148",
+    "description": "Pamplonès i llonganissa Extra Paquet de 2 Unitats 2 x 90 Gr",
+    "seo": "pamplones-i-llonganissa-extra-paquet-de-2-unitats",
+    "seoTitle": "",
+    "seoDescription": "pamplones-i-llonganissa-extra-paquet-de-2-unitats",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "hidden.midiadia",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7002132_001.jpg?t=20260420130002",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 3.15,
+       "centUnitAmount": 17.5
+      }
+     },
+     {
+      "id": "OFFER_PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 2.79,
+       "centUnitAmount": 15.5
+      }
+     }
+    ],
+    "taxPercentage": 10.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "1 Kg",
+    "minimumUnit": 1.0,
+    "maximumUnit": 20.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 5180,
+     "name": "Assortiments",
+     "type": 0
+    },
+    {
+     "id": 999992812,
+     "name": "Ofertes en frescos",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13698773,
+     "from": "2026-11-18T23:00:00.000Z",
+     "to": "2026-12-16T22:59:00.000Z",
+     "minDescription": "Ara mé",
+     "shortDescription": "Ara més barat",
+     "longDescription": "Ara més barat",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/vl/oferta-inmediato.png",
+     "promotionId": 454419901,
+     "promotionType": 1,
+     "inmediate": true,
+     "applicationTargetType": 1,
+     "applicationActionType": 2,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 2.79,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  },
+  {
+   "id": 8925,
+   "productType": 1,
+   "code": "7190759",
+   "ean": "8422598051080",
+   "type": "product",
+   "productData": {
+    "name": "Xoriço extra Duroc",
+    "brand": {
+     "id": "LA HOGUERA",
+     "name": "LA HOGUERA",
+     "url": "la-hoguera",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/vl/p/xorico-extra-duroc/7190759",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7190759.jpg?t=20260812080224",
+    "description": "Xoriço extra Duroc",
+    "seo": "xorico-extra-duroc",
+    "seoTitle": "",
+    "seoDescription": "xorico-extra-duroc",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "hidden.midiadia",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7190759_001.jpg?t=20260220041502",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 4.29,
+       "centUnitAmount": 15.32
+      }
+     },
+     {
+      "id": "OFFER_PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 3.85,
+       "centUnitAmount": 13.75
+      }
+     }
+    ],
+    "taxPercentage": 10.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "1 Kg",
+    "minimumUnit": 1.0,
+    "maximumUnit": 20.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 2013,
+     "name": "Xoriço",
+     "type": 0
+    },
+    {
+     "id": 999992812,
+     "name": "Ofertes en frescos",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13716588,
+     "from": "2026-11-18T23:00:00.000Z",
+     "to": "2026-12-16T22:59:00.000Z",
+     "minDescription": "Ara mé",
+     "shortDescription": "Ara més barat",
+     "longDescription": "Ara més barat",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/vl/oferta-inmediato.png",
+     "promotionId": 454443314,
+     "promotionType": 1,
+     "inmediate": true,
+     "applicationTargetType": 1,
+     "applicationActionType": 2,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 3.85,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  },
+  {
+   "id": 12378,
+   "productType": 3,
+   "code": "7005176",
+   "ean": "8422934106634",
+   "type": "product",
+   "productData": {
+    "name": "Entrecot de Brauell Argentí",
+    "brand": {
+     "id": "CARNES FELIX",
+     "name": "CARNES FELIX",
+     "url": "carnes-felix",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/vl/p/entrecot-de-brauell-argenti/7005176",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7005176.jpg?t=20260812080148",
+    "description": "Entrecot de Brauell Argentí",
+    "seo": "entrecot-de-brauell-argenti",
+    "seoTitle": "",
+    "seoDescription": "entrecot-de-brauell-argenti",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "hidden.midiadia",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "Safata 300 g aprox.",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7005176_001.jpg?t=20260717130003",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 14.56,
+       "centUnitAmount": 48.5
+      }
+     },
+     {
+      "id": "OFFER_PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 13.06,
+       "centUnitAmount": 43.5
+      }
+     }
+    ],
+    "taxPercentage": 10.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "1 Kg",
+    "minimumUnit": 1.0,
+    "maximumUnit": 8.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 5279,
+     "name": "Boví",
+     "type": 0
+    },
+    {
+     "id": 2148,
+     "name": "Carnisseria",
+     "type": 0
+    },
+    {
+     "id": 999992812,
+     "name": "Ofertes en frescos",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13818672,
+     "from": "2026-11-23T23:00:00.000Z",
+     "to": "2026-11-30T22:59:00.000Z",
+     "minDescription": "Ara mé",
+     "shortDescription": "Ara més barat",
+     "longDescription": "Ara més barat",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/vl/oferta-inmediato.png",
+     "promotionId": 461186943,
+     "promotionType": 1,
+     "inmediate": true,
+     "applicationTargetType": 1,
+     "applicationActionType": 2,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 13.06,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  },
+  {
+   "id": 5333,
+   "productType": 1,
+   "code": "4908406",
+   "ean": "8410285808086",
+   "type": "product",
+   "productData": {
+    "name": "Formatge d'Ovella Porcióó",
+    "brand": {
+     "id": "FLOR ESGUEVA",
+     "name": "FLOR ESGUEVA",
+     "url": "flor-esgueva",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/vl/p/formatge-dovella-porcioo/4908406",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/4908406.jpg?t=20260827095758",
+    "description": "Formatge d'Ovella Porcióó 250 Gr",
+    "seo": "formatge-dovella-porcioo",
+    "seoTitle": "",
+    "seoDescription": "formatge-dovella-porcioo",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "hidden.midiadia",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/4908406_001.jpg?t=20251229170004",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 6.89,
+       "centUnitAmount": 27.56
+      }
+     },
+     {
+      "id": "OFFER_PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 4.99,
+       "centUnitAmount": 19.96
+      }
+     }
+    ],
+    "taxPercentage": 4.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "1 Kg",
+    "minimumUnit": 1.0,
+    "maximumUnit": 20.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 2030,
+     "name": "Formatges d'ovella",
+     "type": 0
+    },
+    {
+     "id": 999992812,
+     "name": "Ofertes en frescos",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13697786,
+     "from": "2026-11-18T23:00:00.000Z",
+     "to": "2026-12-16T22:59:00.000Z",
+     "minDescription": "Ara mé",
+     "shortDescription": "Ara més barat",
+     "longDescription": "Ara més barat",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/vl/oferta-inmediato.png",
+     "promotionId": 454418702,
+     "promotionType": 1,
+     "inmediate": true,
+     "applicationTargetType": 1,
+     "applicationActionType": 2,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 4.99,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  }
+ ]
+}

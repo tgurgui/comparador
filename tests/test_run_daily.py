@@ -2,7 +2,7 @@ from datetime import date
 
 from run_daily import run_one
 from scrapers.aldi import SITEMAP_URL, AldiScraper, leaf_category_urls
-from scrapers.consum import ConsumScraper
+from scrapers.lidl import LidlScraper
 from tests.conftest import fixture_text
 
 DAY = date(2026, 11, 29)
@@ -48,8 +48,8 @@ def test_blocked_site_stops_and_is_recorded(db, tmp_path, make_fetcher):
 
 
 def test_disabled_scraper_is_recorded_not_run(db, tmp_path):
-    assert run_one(db, ConsumScraper, None, tmp_path, DAY) == "desactivat"
-    assert "robots.txt" in last_run(db)["error"]
+    assert run_one(db, LidlScraper, None, tmp_path, DAY) == "desactivat"
+    assert "no-alimentació" in last_run(db)["error"]
 
 
 def test_parser_error_does_not_stop_the_chain(db, tmp_path, make_fetcher):

@@ -1,0 +1,81 @@
+{
+ "id": 47079,
+ "productType": 1,
+ "code": "7483886",
+ "ean": "8410223878362",
+ "type": "product",
+ "productData": {
+  "name": "Torró Praliné Sabor Crispetes Risi",
+  "brand": {
+   "id": "EL ALMENDRO",
+   "name": "EL ALMENDRO",
+   "url": "el-almendro",
+   "landing": false
+  },
+  "url": "https://tienda.consum.es/vl/p/torro-praline-sabor-crispetes-risi/7483886",
+  "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7483886.jpg?t=20261006080753",
+  "description": "Torró Praliné Sabor Crispetes Risi 140 Gr",
+  "seo": "torro-praline-sabor-crispetes-risi",
+  "seoTitle": "",
+  "seoDescription": "torro-praline-sabor-crispetes-risi",
+  "attributeGroups": [],
+  "attributes": [
+   {
+    "code": "filter.id.brand.distributor",
+    "languages": [
+     {
+      "lang": "00",
+      "values": [
+       "0"
+      ]
+     }
+    ]
+   }
+  ],
+  "format": "",
+  "novelty": false,
+  "featured": false,
+  "sponsored": false,
+  "actions": [],
+  "containAllergensIntolernacies": false,
+  "availability": "1",
+  "temporaryOutOfStock": false
+ },
+ "media": [
+  {
+   "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7483886_001.jpg?t=20261125170006",
+   "order": 1,
+   "type": "P"
+  }
+ ],
+ "priceData": {
+  "prices": [
+   {
+    "id": "PRICE",
+    "toDate": "2099-12-31T22:59:59Z",
+    "value": {
+     "centAmount": 4.99,
+     "centUnitAmount": 35.64
+    }
+   }
+  ],
+  "taxPercentage": 10.0,
+  "priceUnitType": "",
+  "unitPriceUnitType": "1 Kg",
+  "minimumUnit": 1.0,
+  "maximumUnit": 49.0,
+  "intervalUnit": 1.0
+ },
+ "purchaseData": {
+  "allowComments": false
+ },
+ "categories": [
+  {
+   "id": 5299,
+   "name": "Torrons",
+   "type": 0
+  }
+ ],
+ "offers": [],
+ "coupons": []
+}

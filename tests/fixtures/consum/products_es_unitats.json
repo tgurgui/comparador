@@ -1,0 +1,543 @@
+{
+ "totalCount": 5,
+ "totalRecipeCount": 0,
+ "hasMore": false,
+ "filters": [],
+ "products": [
+  {
+   "id": 15472,
+   "productType": 1,
+   "code": "7285930",
+   "ean": "3600542024198",
+   "type": "product",
+   "productData": {
+    "name": "Champú Adios Daños Fortificante y Reparador",
+    "brand": {
+     "id": "FRUCTIS",
+     "name": "FRUCTIS",
+     "url": "fructis",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/es/p/champu-adios-danos-fortificante-y-reparador/7285930",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7285930.jpg?t=20260827101530",
+    "description": "Champú Adios Daños Fortificante y Reparador 380 ml",
+    "seo": "champu-adios-danos-fortificante-y-reparador",
+    "seoTitle": "",
+    "seoDescription": "champu-adios-danos-fortificante-y-reparador",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "hidden.midiadia",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7285930_001.jpg?t=20250722170003",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 4.55,
+       "centUnitAmount": 1.2
+      }
+     }
+    ],
+    "taxPercentage": 21.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "100 ml",
+    "minimumUnit": 1.0,
+    "maximumUnit": 20.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 1477,
+     "name": "Champú",
+     "type": 0
+    },
+    {
+     "id": 5102,
+     "name": "Cabello dañado y frágil",
+     "type": 0
+    },
+    {
+     "id": 999992814,
+     "name": "Ofertas en productos de cuidado personal",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13731634,
+     "from": "2026-11-18T23:00:00.000Z",
+     "to": "2027-01-06T22:59:00.000Z",
+     "minDescription": "Acumul",
+     "shortDescription": "Acumulas en tu cheque regalo",
+     "longDescription": "Acumulas en tu cheque regalo",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/es/oferta-diferido.png",
+     "promotionId": 454463016,
+     "promotionType": 2,
+     "inmediate": false,
+     "applicationTargetType": 1,
+     "applicationActionType": 1,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 1.0,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  },
+  {
+   "id": 32695,
+   "productType": 1,
+   "code": "7427334",
+   "ean": "8410436456593",
+   "type": "product",
+   "productData": {
+    "name": "Detergente Cápsulas Power Antiolores",
+    "brand": {
+     "id": "WIPP",
+     "name": "WIPP",
+     "url": "wipp",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/es/p/detergente-capsulas-power-antiolores/7427334",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7427334.jpg?t=20260812080424",
+    "description": "Detergente Cápsulas Power Antiolores 33 Lv",
+    "seo": "detergente-capsulas-power-antiolores",
+    "seoTitle": "",
+    "seoDescription": "detergente-capsulas-power-antiolores",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "filter.id.brand.distributor",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "0"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7427334_001.jpg?t=20260717130005",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 12.79,
+       "centUnitAmount": 0.39
+      }
+     },
+     {
+      "id": "OFFER_PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 6.99,
+       "centUnitAmount": 0.21
+      }
+     }
+    ],
+    "taxPercentage": 21.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "1 Lv",
+    "minimumUnit": 1.0,
+    "maximumUnit": 20.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 1295,
+     "name": "Máquina pastilla",
+     "type": 0
+    },
+    {
+     "id": 999991239,
+     "name": "Ofertas en droguería y limpieza",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13770861,
+     "from": "2026-11-18T23:00:00.000Z",
+     "to": "2027-01-06T22:59:00.000Z",
+     "minDescription": "Ahora ",
+     "shortDescription": "Ahora más barato",
+     "longDescription": "Ahora más barato",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/es/oferta-inmediato.png",
+     "promotionId": 454513098,
+     "promotionType": 1,
+     "inmediate": true,
+     "applicationTargetType": 1,
+     "applicationActionType": 2,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 6.99,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  },
+  {
+   "id": 25060,
+   "productType": 1,
+   "code": "7363158",
+   "ean": "8711000371022",
+   "type": "product",
+   "productData": {
+    "name": "Café Intenso 20 Cápsulas",
+    "brand": {
+     "id": "MARCILLA",
+     "name": "MARCILLA",
+     "url": "marcilla",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/es/p/cafe-intenso-20-capsulas/7363158",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7363158.jpg?t=20260827102455",
+    "description": "Café Intenso 20 Cápsulas 20 U",
+    "seo": "cafe-intenso-20-capsulas",
+    "seoTitle": "",
+    "seoDescription": "cafe-intenso-20-capsulas",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "hidden.midiadia",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7363158_001.jpg?t=20240521091501",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 5.99,
+       "centUnitAmount": 0.3
+      }
+     },
+     {
+      "id": "OFFER_PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 5.19,
+       "centUnitAmount": 0.26
+      }
+     }
+    ],
+    "taxPercentage": 10.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "1 U",
+    "minimumUnit": 1.0,
+    "maximumUnit": 49.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 2628,
+     "name": "Cápsulas sistema Nespresso",
+     "type": 0
+    },
+    {
+     "id": 999992811,
+     "name": "Ofertas en despensa",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13749195,
+     "from": "2026-11-18T23:00:00.000Z",
+     "to": "2026-12-16T22:59:00.000Z",
+     "minDescription": "Ahora ",
+     "shortDescription": "Ahora más barato",
+     "longDescription": "Ahora más barato",
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/es/oferta-inmediato.png",
+     "promotionId": 454486030,
+     "promotionType": 1,
+     "inmediate": true,
+     "applicationTargetType": 1,
+     "applicationActionType": 2,
+     "visiblePromotionWidget": false,
+     "visibleValidate": false,
+     "visibleProductWidget": true,
+     "amount": 5.19,
+     "pictoType": "default",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  },
+  {
+   "id": 32658,
+   "productType": 1,
+   "code": "7426836",
+   "ean": "8414753000026",
+   "type": "product",
+   "productData": {
+    "name": "Anchoas en Aceite de Girasol",
+    "brand": {
+     "id": "CAPRIMAR",
+     "name": "CAPRIMAR",
+     "url": "caprimar",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/es/p/anchoas-en-aceite-de-girasol/7426836",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7426836.jpg?t=20260812080424",
+    "description": "Anchoas en Aceite de Girasol 23 Gr",
+    "seo": "anchoas-en-aceite-de-girasol",
+    "seoTitle": "",
+    "seoDescription": "anchoas-en-aceite-de-girasol",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "filter.id.brand.distributor",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "0"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7426836_001.jpg?t=20230810040006",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 0.99,
+       "centUnitAmount": 4.3
+      }
+     }
+    ],
+    "taxPercentage": 10.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "100 Gr",
+    "minimumUnit": 1.0,
+    "maximumUnit": 20.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 2044,
+     "name": "Surimis y salazones",
+     "type": 0
+    }
+   ],
+   "offers": [],
+   "coupons": []
+  },
+  {
+   "id": 4724,
+   "productType": 1,
+   "code": "113050",
+   "ean": "8414100304753",
+   "type": "product",
+   "productData": {
+    "name": "Tónica Zero Lata",
+    "brand": {
+     "id": "SCHWEPPES",
+     "name": "SCHWEPPES",
+     "url": "schweppes",
+     "landing": false
+    },
+    "url": "https://tienda.consum.es/es/p/tonica-zero-lata/113050",
+    "imageURL": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/113050.jpg?t=20260827095158",
+    "description": "Tónica Zero Lata 0,33 L",
+    "seo": "tonica-zero-lata",
+    "seoTitle": "",
+    "seoDescription": "tonica-zero-lata",
+    "attributeGroups": [],
+    "attributes": [
+     {
+      "code": "hidden.midiadia",
+      "languages": [
+       {
+        "lang": "00",
+        "values": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ],
+    "format": "",
+    "novelty": false,
+    "featured": false,
+    "sponsored": false,
+    "actions": [],
+    "containAllergensIntolernacies": false,
+    "availability": "1",
+    "temporaryOutOfStock": false
+   },
+   "media": [
+    {
+     "url": "https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/113050_001.jpg?t=20250211091501",
+     "order": 1,
+     "type": "P"
+    }
+   ],
+   "priceData": {
+    "prices": [
+     {
+      "id": "PRICE",
+      "toDate": "2099-12-31T22:59:59Z",
+      "value": {
+       "centAmount": 0.99,
+       "centUnitAmount": 3.0
+      }
+     }
+    ],
+    "taxPercentage": 21.0,
+    "priceUnitType": "",
+    "unitPriceUnitType": "1 L",
+    "minimumUnit": 1.0,
+    "maximumUnit": 99.0,
+    "intervalUnit": 1.0
+   },
+   "purchaseData": {
+    "allowComments": false
+   },
+   "categories": [
+    {
+     "id": 4011,
+     "name": "Tónica",
+     "type": 0
+    },
+    {
+     "id": 999991690,
+     "name": "Ofertas en bebidas",
+     "type": 1
+    }
+   ],
+   "offers": [
+    {
+     "id": 13684803,
+     "from": "2026-11-18T23:00:00.000Z",
+     "to": "2027-01-06T22:59:00.000Z",
+     "minDescription": "Oferta",
+     "shortDescription": "Oferta Pack",
+     "longDescription": "<div class='pack'><span class='pack-title'>En pack</span><span class='pack-number'> 8  unidades </span><span class='pack-price'>0.74 €/ud</span></div>",
+     "sectionUnits": 8.0,
+     "image": "https://cdn-consum.aktiosdigitalservices.com/assets/promotion/es/icon-pack.png",
+     "promotionId": 454401781,
+     "promotionType": 0,
+     "inmediate": true,
+     "applicationTargetType": 1,
+     "applicationActionType": 2,
+     "visiblePromotionWidget": false,
+     "visibleValidate": true,
+     "visibleProductWidget": true,
+     "amount": 0.74,
+     "pictoType": "html",
+     "scopeUsageType": 3,
+     "minimumImport": 0.0
+    }
+   ],
+   "coupons": []
+  }
+ ]
+}
