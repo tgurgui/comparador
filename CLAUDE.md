@@ -79,6 +79,7 @@ comparador/
 ├── captures/            # captures/<supermercat>/<AAAA-MM-DD>/<nom>.html.gz (crues, comprimides)
 ├── matching/
 │   ├── similarity.py    # candidats sense EAN → cua_revisio
+│   ├── vocab.py         # vocabulari català→castellà i marques blanques sense camp de marca
 │   └── review.py        # revisió manual interactiva
 ├── db/
 │   ├── schema.sql
@@ -144,6 +145,7 @@ Per a les cadenes que no es poden descarregar automàticament, l'usuari pot nave
 - Cada scraper ha de tenir fixtures de test a `tests/fixtures/` amb captures reals retallades. Els tests han de passar sense connexió a Internet.
 - Els scrapers han de ser tolerants a fallades: un error en una cadena no atura les altres. `run_daily.py` registra l'estat de cada una.
 - Els valors anòmals (per exemple, un canvi de preu superior al 50 % en un dia) es marquen com a sospitosos (`verificat = false`) i no entren a l'anàlisi automàticament.
+- Els noms es comparen normalitzats: sense accents, plurals ni marques, i amb el català traduït al castellà (`matching/vocab.py`), perquè Bon Preu publica en català i la resta en castellà. Si apareixen parelles òbvies que no s'emparellen, amplia el vocabulari.
 - L'emparellament de productes prioritza l'EAN. Per als casos sense EAN, les coincidències dubtoses van a una cua de revisió manual; mai no es confirmen automàticament.
 - Les unitats s'han de normalitzar abans de calcular el preu unitari (ml → l, g → kg).
 - Escriu codi en anglès (noms de variables, funcions i comentaris), però les interfícies i missatges visibles per a l'usuari poden ser en català.

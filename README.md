@@ -105,8 +105,8 @@ python -m web                 # http://127.0.0.1:8000
 python -m web --debug         # servidor de desenvolupament (recarrega el codi)
 ```
 
-- **Cercador:** cerca per nom, marca o EAN (sense distingir accents ni majúscules). Filtra per supermercat (productes presents a tots els marcats) i per productes a 2+ supermercats; ordena per nom, diferència de preu o preu. Cada fila mostra a quins supermercats es ven, el preu, el preu per kg/l i la promoció, i marca el més barat (per preu unitari quan tots el tenen).
-- **Llindar de coincidència** (a la capçalera, de 0,40 a 1,00; per defecte 0,60): puntuació mínima de similitud del nom perquè un producte d'una altra cadena sense EAN comú es mostri com a *probable* (insígnia discontínua amb la puntuació). Es recorda en una galeta. Només canvia què es mostra: **no fusiona res**.
+- **Cercador:** cerca per nom, marca o EAN (sense distingir accents ni majúscules), en català o en castellà: `llet` també troba *leche*, i `aceite` troba *oli*. Filtra per supermercat (productes presents a tots els marcats) i per productes a 2+ supermercats; ordena per nom, diferència de preu o preu. Cada fila mostra a quins supermercats es ven, el preu, el preu per kg/l i la promoció, i marca el més barat (per preu unitari quan tots el tenen).
+- **Llindar de coincidència** (a la capçalera, de 0,40 a 1,00; per defecte 0,60): puntuació mínima de similitud del nom perquè un producte d'una altra cadena sense EAN comú es mostri com a *probable* (insígnia discontínua amb la puntuació). Es recorda en una galeta. Només canvia què es mostra: **no fusiona res**. Com que només Ametller publica EAN, la comparació entre Aldi, Mercadona i Bon Preu depèn sempre d'aquestes coincidències.
 - **Fitxa de producte:** on es ven, nom i format a cada web, preus actuals (habitual, oferta, Club), possibles equivalents per sobre del llindar i històric de preus.
 - **Revisió d'emparellaments:** les parelles per sobre del llindar, amb els botons *Mateix producte* (fusiona, com `matching.review`) i *Són diferents* (no es torna a suggerir).
 
