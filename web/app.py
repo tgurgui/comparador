@@ -78,6 +78,11 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH, user: str | None = None, p
             return "–"
         return f"{cents / 100:,.2f} €".replace(",", "X").replace(".", ",").replace("X", ".")
 
+    @app.template_filter("short")
+    def short(name: str) -> str:
+        """'Bon Preu (Bonpreu i Esclat)' -> 'Bon Preu': fits table headers and badges."""
+        return name.split(" (")[0]
+
     @app.template_filter("unit_label")
     def unit_label(unit: str | None) -> str:
         return {"kg": "/kg", "l": "/l", "unitat": "/u"}.get(unit or "", "")

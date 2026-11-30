@@ -4,7 +4,7 @@
 <form class="filters panel" method="get" action="{{ url_for('index') }}">
   <input type="search" name="q" value="{{ query }}" placeholder="Cerca un producte, marca o EAN (p. ex. leche entera)" autofocus>
   {% for mid, m in cat.markets.items() %}
-    <label><input type="checkbox" name="super" value="{{ mid }}" {{ 'checked' if mid in selected }}> {{ m.nom }}</label>
+    <label><input type="checkbox" name="super" value="{{ mid }}" {{ 'checked' if mid in selected }}> {{ m.nom | short }}</label>
   {% endfor %}
   <label><input type="checkbox" name="comparables" value="1" {{ 'checked' if comparables }}> Només a 2+ supermercats</label>
   <input type="hidden" name="probables" value="0">
@@ -20,7 +20,7 @@
 </form>
 
 <p class="muted small">
-  {{ total }} producte{{ 's' if total != 1 }}{% if selected %} presents a {{ selected_names | join(' i ') }}{% endif %}.
+  {{ total }} producte{{ 's' if total != 1 }}{% if selected %} presents a {{ selected_names | map('short') | join(' i ') }}{% endif %}.
   {% if probable %}Les coincidències probables (<span class="badge prob">0,72</span>) són suggeriments amb puntuació ≥ {{ '%.2f' % threshold }}, no confirmats: confirma-les o rebutja-les a la fitxa del producte o a <a href="{{ url_for('review') }}">Revisió</a>.{% endif %}
   {% if cat.latest_date %}Últimes dades: {{ cat.latest_date }}.{% endif %}
 </p>
@@ -31,7 +31,7 @@
   <thead>
     <tr>
       <th>Producte</th>
-      {% for mid, m in cat.markets.items() %}<th class="num">{{ m.nom }}</th>{% endfor %}
+      {% for mid, m in cat.markets.items() %}<th class="num">{{ m.nom | short }}</th>{% endfor %}
       <th class="num">Diferència</th>
     </tr>
   </thead>
@@ -44,9 +44,9 @@
         <div class="markets">
           {% for mid, match in row.matches.items() %}
             {% if match.score is none %}
-              <span class="badge ok" title="Confirmat (mateix producte)">{{ cat.markets[mid].nom }}</span>
+              <span class="badge ok" title="Confirmat (mateix producte)">{{ cat.markets[mid].nom | short }}</span>
             {% else %}
-              <span class="badge prob" title="Probable: {{ match.offer.name }} (puntuació {{ '%.2f' % match.score }})">{{ cat.markets[mid].nom }} {{ '%.2f' % match.score }}</span>
+              <span class="badge prob" title="Probable: {{ match.offer.name }} (puntuació {{ '%.2f' % match.score }})">{{ cat.markets[mid].nom | short }} {{ '%.2f' % match.score }}</span>
             {% endif %}
           {% endfor %}
         </div>
