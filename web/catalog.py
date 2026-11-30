@@ -17,7 +17,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from matching.similarity import MIN_SCORE, find_candidates, load_items
+from matching.similarity import MIN_SCORE, find_candidates, load_items, normalize
 
 # Lowest threshold the web lets the user choose. Lower values bring mostly noise.
 SCORE_FLOOR = 0.4
@@ -84,14 +84,15 @@ def fold(text: str) -> str:
 
 
 class Catalog:
-    def __init__(self, conn: sqlite3.Connection):
+    def __init__(self, conn: sqlite3.Connection, pairs: list[tuple[int, int, float]] | None = None):
+        """``pairs``: candidate pairs from ``find_candidates`` (computed here if not given)."""
         self.markets: dict[int, sqlite3.Row] = {}
         self.products: dict[int, Product] = {}
         self.candidates: dict[int, list[tuple[float, int]]] = defaultdict(list)
         self.latest_date: str | None = None
-        self._load(conn)
+        self._load(conn, pairs)
 
-    def _load(self, conn: sqlite3.Connection) -> None:
+    def _load(self, conn: sqlite3.Connection, pairs: list[tuple[int, int, float]] | None) -> None:
         self.markets = {
             r["id"]: r
             for r in conn.execute(
@@ -118,7 +119,10 @@ class Catalog:
         for prod in self.products.values():
             parts = [prod.name, prod.brand or "", prod.ean or ""]
             parts += [o.name for o in prod.offers.values()]
-            prod.search_key = fold(" ".join(parts))
+            text = " ".join(parts)
+            # Raw words plus their normalized (Catalan -> Spanish, singular) forms, so that
+            # "llet" finds "leche" and "aceite" finds "oli".
+            prod.search_key = fold(text) + " | " + " ".join(normalize(text))
 
         # Latest verified prices of each product at each chain.
         for r in conn.execute(
@@ -147,9 +151,13 @@ class Catalog:
             (r[0], r[1])
             for r in conn.execute("SELECT producte_a, producte_b FROM cua_revisio WHERE estat = 'rebutjat'")
         }
-        for a, b, s in find_candidates(load_items(conn), SCORE_FLOOR):
+        if pairs is None:
+            pairs = find_candidates(load_items(conn), SCORE_FLOOR)
+        for a, b, s in pairs:
             if (min(a, b), max(a, b)) in rejected or a not in self.products or b not in self.products:
                 continue
+            if self.products[a].offers.keys() & self.products[b].offers.keys():
+                continue  # same chain on both sides (possible after a merge)
             self.candidates[a].append((s, b))
             self.candidates[b].append((s, a))
         for lst in self.candidates.values():
@@ -180,10 +188,10 @@ class Catalog:
         min_markets: int = 1,
         sort: str = "nom",
     ) -> list[Row]:
-        tokens = fold(query).split()
+        terms = _query_terms(query)
         rows: list[Row] = []
         for prod in self.products.values():
-            if tokens and not all(t in prod.search_key for t in tokens):
+            if terms and not all(_matches(alts, prod.search_key) for alts in terms):
                 continue
             row = self.row(prod, threshold)
             if len(row.matches) < min_markets:
@@ -211,7 +219,7 @@ class Catalog:
 
     def pairs(self, threshold: float, query: str = "") -> list[tuple[float, Product, Product]]:
         """Candidate pairs above ``threshold``, best first: the manual review list."""
-        tokens = fold(query).split()
+        terms = _query_terms(query)
         out = []
         for a_id, lst in self.candidates.items():
             for s, b_id in lst:
@@ -220,11 +228,20 @@ class Catalog:
                 if a_id > b_id:
                     continue
                 a, b = self.products[a_id], self.products[b_id]
-                if tokens and not all(t in a.search_key or t in b.search_key for t in tokens):
+                if terms and not all(_matches(alts, a.search_key + b.search_key) for alts in terms):
                     continue
                 out.append((s, a, b))
         out.sort(key=lambda x: (-x[0], fold(x[1].name)))
         return out
+
+
+def _query_terms(query: str) -> list[set[str]]:
+    """Each query word with its normalized forms; a product must match every word (any form)."""
+    return [{word, *normalize(word)} for word in fold(query).split()]
+
+
+def _matches(alternatives: set[str], key: str) -> bool:
+    return any(alt in key for alt in alternatives)
 
 
 def _comparable(row: Row) -> dict[int, int]:
@@ -248,13 +265,20 @@ def _best_price(row: Row) -> int | None:
 
 
 class CatalogCache:
-    """One snapshot per version of the database file; rebuilt lazily, thread-safe."""
+    """One snapshot per version of the database file; rebuilt lazily, thread-safe.
+
+    Candidate pairs are the slow part (seconds), so they are kept apart and recomputed only
+    when the catalogue itself changes (new products after the daily run). Decisions made on
+    the web reload prices and products, but reuse the pairs (``merged`` keeps them in step).
+    """
 
     def __init__(self, db_path: Path):
         self.db_path = Path(db_path)
         self._lock = threading.Lock()
         self._key: tuple | None = None
         self._catalog: Catalog | None = None
+        self._pairs: list[tuple[int, int, float]] | None = None
+        self._pairs_key: tuple | None = None
 
     def _file_key(self) -> tuple:
         try:
@@ -263,13 +287,42 @@ class CatalogCache:
         except FileNotFoundError:
             return (0, 0)
 
+    @staticmethod
+    def _catalogue_key(conn: sqlite3.Connection) -> tuple:
+        """Changes when products or their chains change (new items, merges)."""
+        return tuple(conn.execute(
+            "SELECT COUNT(*), TOTAL(producte_id), TOTAL(producte_id * supermercat_id), MAX(rowid) FROM mapping"
+        ).fetchone())
+
     def get(self, conn: sqlite3.Connection) -> Catalog:
         with self._lock:
             key = self._file_key()
             if self._catalog is None or key != self._key:
-                self._catalog = Catalog(conn)
+                catalogue_key = self._catalogue_key(conn)
+                if self._pairs is None or catalogue_key != self._pairs_key:
+                    self._pairs = find_candidates(load_items(conn), SCORE_FLOOR)
+                    self._pairs_key = catalogue_key
+                self._catalog = Catalog(conn, self._pairs)
                 self._key = key
             return self._catalog
+
+    def merged(self, conn: sqlite3.Connection, keep: int, drop: int) -> None:
+        """After merging ``drop`` into ``keep``: move its candidate pairs instead of recomputing.
+
+        Scores stay those of the original product; the next full recompute refines them.
+        """
+        with self._lock:
+            if self._pairs is not None:
+                moved: dict[tuple[int, int], float] = {}
+                for a, b, s in self._pairs:
+                    a, b = (keep if a == drop else a), (keep if b == drop else b)
+                    if a == b:
+                        continue
+                    k = (min(a, b), max(a, b))
+                    moved[k] = max(s, moved.get(k, 0.0))
+                self._pairs = [(a, b, s) for (a, b), s in moved.items()]
+                self._pairs_key = self._catalogue_key(conn)
+            self._catalog = None
 
     def invalidate(self) -> None:
         with self._lock:

@@ -169,7 +169,10 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH, user: str | None = None, p
         if set(cat.products[a].offers) & set(cat.products[b].offers):
             abort(400)  # same chain on both sides: never the same product
         keep = decide_pair(conn(), a, b, same, score)
-        cache.invalidate()
+        if same:
+            cache.merged(conn(), keep, b if keep == a else a)
+        else:
+            cache.invalidate()
         back = request.form.get("tornar") or url_for("review")
         if urlsplit(back).netloc or not back.startswith("/"):
             back = url_for("review")

@@ -2,7 +2,7 @@ import pytest
 
 from tests.test_matching import _setup
 from web.app import create_app
-from web.catalog import Catalog
+from web.catalog import Catalog, CatalogCache
 
 
 @pytest.fixture
@@ -24,6 +24,8 @@ def test_search_is_accent_and_case_insensitive(db):
     cat = Catalog(db)
     assert [r.product.name for r in cat.search("LECHE milsani", None)] == ["Leche entera MILSANI®"]
     assert [r.product.name for r in cat.search("8436554500000", None)] == ["Leche entera Ametller Origen 1L"]
+    # Catalan words find Spanish names (and the other way round).
+    assert "Leche entera MILSANI®" in [r.product.name for r in cat.search("llet sencera", None)]
 
 
 def test_threshold_controls_probable_matches(db):
@@ -89,3 +91,26 @@ def test_basic_auth(db, tmp_path):
     client = create_app(tmp_path / "test.db", user="jo", password="secret").test_client()
     assert client.get("/").status_code == 401
     assert client.get("/", auth=("jo", "secret")).status_code == 200
+
+
+def test_cache_reuses_pairs_after_a_merge(db, tmp_path, monkeypatch):
+    _setup(db)
+    db.commit()
+    cache = CatalogCache(tmp_path / "test.db")
+    calls = []
+    import web.catalog as catalog
+
+    real = catalog.find_candidates
+    monkeypatch.setattr(catalog, "find_candidates", lambda *a, **k: calls.append(1) or real(*a, **k))
+    cat = cache.get(db)
+    a, b = _ids(db)
+    assert b in [pid for _, pid in cat.candidates[a]]
+    from matching.review import decide_pair
+
+    decide_pair(db, a, b, True)
+    cache.merged(db, a, b)
+    cat = cache.get(db)
+    assert len(calls) == 1  # not recomputed
+    assert len(cat.products[a].offers) == 2
+    assert b not in cat.products
+    assert all(pid != a for _, pid in cat.candidates.get(a, []))
