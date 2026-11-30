@@ -22,7 +22,7 @@ Inspecció feta el 2026-11-29 (robots.txt, condicions d'ús i una pàgina de pro
 | `aldi` | Aldi | **Actiu.** Pàgines de categoria (fulles del sitemap) amb `__NEXT_DATA__`/Algolia: preu i format, sense EAN. Regió península. Condicions: ús privat permès. |
 | `ametller` | Ametller Origen | **Actiu** (decisió de l'usuari, ús personal). Categories de primer nivell en castellà, `?page=N` (48/pàgina), `mobify-data`: preu, preu Club, format i EAN. L'avís legal prohibeix l'"extracció total o parcial" sense autorització però permet còpies privades d'ús personal. |
 | `mercadona` | Mercadona | **Importació manual** (HAR desat per l'usuari, `importers/mercadona.py`). Scraper no implementable: SPA, les pàgines `/product` no porten preu i les dades vénen de `/api`, prohibit per robots.txt. |
-| `consum` | Consum | **No implementable.** SPA sense preus a l'HTML, protegida per Incapsula (antibot); robots.txt prohibeix `/api/`. |
+| `consum` | Consum | **Importació manual** (HAR desat per l'usuari sense sessió, `importers/consum.py`), amb EAN i preu d'oferta. Scraper no implementable: SPA sense preus a l'HTML, protegida per Incapsula (antibot); robots.txt prohibeix `/api/`. |
 | `bonpreu` | Bon Preu (Bonpreu i Esclat) | **Importació manual** (HAR desat per l'usuari sense sessió, `importers/bonpreu.py`), sense EAN. Scraper no implementable: robots.txt prohibeix `/api/`; les pàgines de producte retornen 403 (CloudFront) al User-Agent honest. |
 | `lidl` | Lidl | **Pendent.** La botiga online té preu i EAN al JSON-LD, però és gairebé tota no-alimentació. |
 | `bonarea` | BonÀrea | **Pendent d'inspecció.** Sense robots.txt (404). Botiga ASP.NET amb JavaScript que demana codi postal per veure el catàleg. |
@@ -34,7 +34,7 @@ Notes per supermercat (mateixa estructura: estat, fonts, camps útils, condicion
 - [Aldi](aldi.md): actiu; categories amb `__NEXT_DATA__`, sense EAN.
 - [Ametller Origen](ametller.md): actiu; categories en castellà amb EAN i preu Club; avís legal restrictiu.
 - [Mercadona](mercadona.md): importació manual de HAR; scraper no implementable (SPA, `/api` prohibit).
-- [Consum](consum.md): no implementable (SPA, Incapsula, `/api/` prohibit).
+- [Consum](consum.md): importació manual de HAR, amb EAN; scraper no implementable (SPA, Incapsula, `/api/` prohibit).
 - [Bon Preu](bonpreu.md): importació manual de HAR, sense EAN; scraper no implementable (`/api/` prohibit, 403 de CloudFront).
 - [Lidl](lidl.md): pendent de decisió (online gairebé només no-alimentació).
 - [BonÀrea](bonarea.md): pendent d'inspecció (codi postal i JavaScript).
@@ -69,12 +69,13 @@ comparador/
 │   ├── units.py         # normalització d'unitats, cèntims, preu unitari
 │   ├── aldi.py          # actiu
 │   ├── ametller.py      # actiu
-│   ├── mercadona.py, bonpreu.py   # només documenten per què no hi ha scraper
-│   └── consum.py, lidl.py, bonarea.py   # desactivats, amb el motiu
+│   ├── mercadona.py, bonpreu.py, consum.py   # només documenten per què no hi ha scraper
+│   └── lidl.py, bonarea.py   # desactivats, amb el motiu
 ├── importers/
 │   ├── base.py          # ManualImporter: llegeix HAR de entrades/<codi>/, filtra, esborra el HAR
 │   ├── mercadona.py     # /api/categories i /api/products desats per l'usuari
-│   └── bonpreu.py       # product-pages i lots de /products; elimina els camps de sessió
+│   ├── bonpreu.py       # product-pages i lots de /products; elimina els camps de sessió
+│   └── consum.py        # /catalog/product (categories, grups, cerca) i fitxes /code/<codi>
 ├── entrades/            # bústia de les importacions manuals, no es versiona
 ├── captures/            # captures/<supermercat>/<AAAA-MM-DD>/<nom>.html.gz (crues, comprimides)
 ├── matching/
@@ -159,7 +160,7 @@ pip install -e ".[dev]"
 python run_daily.py                       # execució completa
 python run_daily.py --only aldi           # només un supermercat
 python run_daily.py --reparse 2026-11-29  # re-parseja captures desades, sense xarxa
-python run_daily.py --only mercadona      # importa els HAR de entrades/mercadona/ (igual amb bonpreu)
+python run_daily.py --only mercadona      # importa els HAR de entrades/mercadona/ (igual amb bonpreu i consum)
 python -m matching.review                 # revisa coincidències sense EAN
 python -m analysis.compare                # productes a 2+ supermercats, el més barat
 python -m analysis.compare --cerca leche  # filtra per nom (--tots inclou productes d'una sola cadena)
@@ -183,6 +184,7 @@ pytest                                    # tests (sense connexió)
 - [x] Imatge Docker per al servidor Linux, amb les dades en un volum de l'amfitrió
 - [x] Importació manual de Mercadona (HAR), validada amb un HAR real i fixtures reals retallades
 - [x] Importació manual de Bon Preu (HAR), validada amb HAR reals (Congelats, Frescos, Neteja); condicions d'ús pendents de revisar
+- [x] Importació manual de Consum (HAR), validada amb un HAR real (Ofertes en frescos, Nadal, cremes)
 - [ ] Programar l'execució diària al crontab (servidor: `run_docker.sh`)
 - [x] Interfície web (Flask): cercador, supermercats per producte, llindar de coincidència configurable, revisió
 - [ ] Gràfics d'evolució de preus a la web
@@ -204,6 +206,7 @@ pytest                                    # tests (sense connexió)
 - Les captures es desen comprimides amb gzip (≈ 5–10 vegades menys espai); continuen sent crues.
 - Mercadona entra per importació manual: l'usuari desa un HAR de la seva navegació i el programa només en llegeix les respostes de producte.
 - Bon Preu entra també per importació manual, amb els camps de sessió eliminats de les captures.
+- Consum entra per importació manual (2026-11-30): l'usuari desa el HAR; el programa no toca `/api/` ni Incapsula.
 
 - El llindar de coincidència de la web només canvia què es mostra com a *probable*; les fusions continuen sent sempre manuals.
 
